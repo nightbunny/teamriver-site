@@ -105,14 +105,6 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .pack li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--red)}
 .pack-note{margin-top:28px;color:var(--smoke)}
 
-/* crew */
-.crew-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.member{display:flex;flex-direction:column;gap:12px}
-.avatar{aspect-ratio:1;border-radius:14px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--display);font-weight:800;font-size:44px;color:#2A2A2A}
-.avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.member h3{margin:0;font-family:var(--display);font-weight:800;font-size:18px}
-.member p{margin:0;color:var(--smoke);font-size:15px}
-
 /* book */
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
 @media (max-width:900px){.book{grid-template-columns:1fr}}
@@ -148,7 +140,6 @@ footer a{color:var(--ink)}
       <li><a href="#tours">Tours</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#crew">Crew</a></li>
     </ul>
     <a class="btn btn-red" href="#book">Book us</a>
   </div>
@@ -215,14 +206,6 @@ footer a{color:var(--ink)}
       <h2>Pick a package</h2>
       <div class="grid pack-grid" id="pack-grid"></div>
       <p class="pack-note">Add-ons: custom intros and logo loops, sponsor stingers, LED previz, equipment, and a recap reel within 72 hours. Ask for our rate card.</p>
-    </div>
-  </section>
-
-  <section id="crew">
-    <div class="wrap">
-      <div class="label">Crew</div>
-      <h2>The people at the booth</h2>
-      <div class="grid crew-grid" id="crew-grid"></div>
     </div>
   </section>
 
@@ -338,15 +321,6 @@ footer a{color:var(--ink)}
     pg.appendChild(el('article', {'class': 'pack'}, [
       el('h3', {text: p.name}), el('p', {'class': 'for', text: p.for}), el('p', {'class': 'crew', text: p.crew}), ul
     ]));
-  });
-
-  // crew
-  var cg = document.getElementById('crew-grid');
-  (S.crew || []).forEach(function(m){
-    var av = el('div', {'class': 'avatar'});
-    if (m.photo) av.appendChild(el('img', {src: m.photo, alt: m.name, loading: 'lazy'}));
-    else av.textContent = m.name.charAt(0);
-    cg.appendChild(el('div', {'class': 'member'}, [av, el('h3', {text: m.name}), el('p', {text: m.role})]));
   });
 
   // contact

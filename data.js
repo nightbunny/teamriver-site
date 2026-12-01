@@ -98,14 +98,5 @@ window.SITE = {
       crew: "VJ + presentation operators",
       items: ["Playback and presentation operation", "Opening video and branded content", "Run-down support"]
     }
-  ],
-
-  // Crew members. photo: optional image in /media.
-  crew: [
-    { name: "River",  role: "Founder · Lead VJ",          photo: "" },
-    { name: "Taufiq", role: "VJ",                         photo: "" },
-    { name: "Wildan", role: "VJ · Show assist",           photo: "" },
-    { name: "Arga",   role: "Presentation operator",      photo: "" },
-    { name: "Ovel",   role: "Presentation operator",      photo: "" }
   ]
 };
