@@ -44,14 +44,14 @@ window.SITE = {
       host: "Whisnu Santika & friends",
       lineup: ["Whisnu Santika", "HBRP", "Keebo", "MC Spyder"],
       release: "Single · 2026",
-      youtube: "", video: "", poster: ""
+      youtube: "Mf9khXQHvxY", video: "", poster: ""
     },
     {
       name: "We Like To Party Tour",
       host: "Bravy & friends",
       lineup: ["Keebo", "Bravy", "Mister Aloy"],
       release: "Single · 2025 · Package Records",
-      youtube: "", video: "", poster: ""
+      youtube: "3TZ5zNYTIhU", video: "", poster: ""
     }
   ],
 
@@ -59,16 +59,17 @@ window.SITE = {
   //   youtube: the video ID from a YouTube link (youtube.com/watch?v=THIS_PART), or
   //   video:   a short compressed .mp4 in /media (e.g. "media/bravy.mp4"), or
   //   leave both empty to show a "clip coming soon" card.
+  //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
     { artist: "Bravy",              role: "Visuals",           type: "Headline DJ set",  youtube: "", video: "", poster: "" },
-    { artist: "Keebo",              role: "Visuals",           type: "Headline DJ set",  youtube: "", video: "", poster: "" },
+    { artist: "Keebo",              role: "Visuals",           type: "Headline DJ set",  venue: "PATS X", youtube: "LW_xiwqR-fg", video: "", poster: "" },
     { artist: "Whisnu Santika",     role: "Visuals",           type: "Headline DJ set",  youtube: "", video: "", poster: "" },
-    { artist: "HBRP",               role: "Visuals",           type: "Headline show",    youtube: "", video: "", poster: "" },
+    { artist: "HBRP",               role: "Visuals",           type: "VAMOS! Tour",      venue: "Atlas Super Club", youtube: "EzYvBoM3qTc", video: "", poster: "" },
     { artist: "Bravy x ROB$TEE",    role: "Custom visual pack", type: "B2B show",        youtube: "", video: "", poster: "" },
     { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
     { artist: "Bravy x Keebo",      role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
-    { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
+    { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         venue: "Scream or Dance", youtube: "fWUeKjOZoXU", video: "", poster: "" },
     { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
     { artist: "Bravy x Mister Aloy", role: "Visuals",          type: "B2B show",         youtube: "", video: "", poster: "" }
   ],
