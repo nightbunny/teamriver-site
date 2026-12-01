@@ -83,6 +83,16 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .booth-clip .ig-tag{left:10px;bottom:10px}
 .booth-note{margin:18px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--smoke)}
 .booth-note a{color:var(--smoke)}
+.content-tabs{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.content-tabs button{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);cursor:pointer}
+.content-tabs button[aria-selected="true"]{border-color:var(--red);color:var(--ink)}
+.content-tabs button span{color:var(--smoke);margin-left:6px}
+.content-grid{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.content-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.content-grid{grid-template-columns:1fr}}
+.loop-tile{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.loop-tile video{width:100%;height:100%;object-fit:cover;display:block}
+.loop-tile .ig-tag{left:10px;bottom:10px}
 .more-photos{align-self:flex-start;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 .more-photos b{color:var(--red);font-weight:400}
 .more-photos:hover{border-color:var(--red)}
@@ -165,6 +175,7 @@ footer a{color:var(--ink)}
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#booth">Booth</a></li>
+      <li><a href="#content">Content</a></li>
       <li><a href="#tours">Tours</a></li>
       <li><a href="#services">Services</a></li>
     </ul>
@@ -202,6 +213,17 @@ footer a{color:var(--ink)}
       <p class="lead">Straight from our front-of-house position: every cue played live, on the beat.</p>
       <div class="booth-grid" id="booth-grid"></div>
       <p class="booth-note" id="booth-note"></p>
+    </div>
+  </section>
+
+  <section id="content">
+    <div class="wrap">
+      <div class="label">Content</div>
+      <h2>Logo loops, made in-house</h2>
+      <p class="lead">Custom 2D loop packs built around an artist's logo: float, build and drop looks on the 130 BPM grid, delivered in 4K and ready for any LED setup.</p>
+      <div class="content-tabs" id="content-tabs" role="tablist"></div>
+      <div class="content-grid" id="content-grid"></div>
+      <p class="booth-note">Watermarked previews. Full 4K loops are delivered to the artist.</p>
     </div>
   </section>
 
@@ -446,6 +468,35 @@ footer a{color:var(--ink)}
       bn.appendChild(document.createTextNode(b.caption + (b.source ? ' ' : '')));
       if (b.source) bn.appendChild(el('a', {href: b.source, target: '_blank', rel: 'noopener', text: 'Full clips \u2197'}));
     });
+  }
+
+  // logo loops (content creation): one tab per artist pack, muted loops play only while on screen
+  var packs = (S.content || []).filter(function(p){ return p.clips && p.clips.length; });
+  if (!packs.length) document.getElementById('content').hidden = true;
+  else {
+    var tabs = document.getElementById('content-tabs'), cg = document.getElementById('content-grid');
+    var lio = ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+      ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function(){}); } else e.target.pause(); }); }, {threshold: .35})
+      : null;
+    function showPack(i){
+      [].forEach.call(tabs.children, function(b, j){ b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      if (lio) [].forEach.call(cg.querySelectorAll('video'), function(v){ lio.unobserve(v); });
+      cg.innerHTML = '';
+      packs[i].clips.forEach(function(c){
+        var v = el('video', {src: c.video, poster: c.poster || '', muted: '', loop: '', playsinline: '', preload: 'none', 'aria-label': packs[i].artist + ' logo loop: ' + c.name});
+        v.muted = true;
+        var tag = el('div', {'class': 'ig-tag'}); tag.innerHTML = '<b>&#9660;</b> ' + (c.type ? c.type + ' · ' : '') + c.name;
+        cg.appendChild(el('div', {'class': 'loop-tile'}, [v, tag]));
+        if (lio) lio.observe(v);
+      });
+    }
+    packs.forEach(function(p, i){
+      var b = el('button', {type: 'button', role: 'tab'}); b.innerHTML = '';
+      b.appendChild(document.createTextNode(p.artist)); b.appendChild(el('span', {text: p.clips.length}));
+      b.addEventListener('click', function(){ showPack(i); });
+      tabs.appendChild(b);
+    });
+    showPack(0);
   }
 
   // tours
