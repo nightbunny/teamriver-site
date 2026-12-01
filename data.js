@@ -18,6 +18,14 @@ window.SITE = {
   // Same clip options as the work cards below (youtube / video / poster).
   tours: [
     {
+      name: "OLÉ OLÉ Tour",
+      host: "Adnan Veron & friends",
+      lineup: ["Keebo", "Adnan Veron", "Erga", "Liquid Silva"],
+      release: "Single · 2026",
+      photos: ["media/ole-ole-tour-1.jpg", "media/ole-ole-tour-2.jpg", "media/ole-ole-tour-3.jpg", "media/ole-ole-tour-4.jpg", "media/ole-ole-tour-5.jpg", "media/ole-ole-tour-6.jpg", "media/ole-ole-tour-7.jpg", "media/ole-ole-tour-8.jpg", "media/ole-ole-tour-9.jpg"],
+      credit: "Photos: @riverdhan", source: "https://www.tiktok.com/@riverdhan/photo/7671310453397638408", focus: "center 60%"
+    },
+    {
       name: "VAMOS! Tour",
       host: "Whisnu Santika & friends",
       lineup: ["Whisnu Santika", "HBRP", "Keebo", "MC Spyder"],
