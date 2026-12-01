@@ -501,7 +501,7 @@ footer a{color:var(--ink)}
   if (waLink) line(waLink, 'WhatsApp', '+' + C.whatsapp.replace(/\D/g, ''));
   if (C.email) { var m = el('a', {href: 'mailto:' + C.email}, [el('span', {text: 'Email'}), el('span', {text: C.email})]); cl.appendChild(m); }
   line(igLink, 'Instagram', '@' + (C.instagram || 'teamriver.id'));
-  if (C.founderInstagram) line('https://instagram.com/' + C.founderInstagram, 'Founder · Lead VJ', '@' + C.founderInstagram);
+  if (C.founderInstagram) line('https://instagram.com/' + C.founderInstagram, 'Founder · Creative Director', '@' + C.founderInstagram);
 
   var fl = document.getElementById('footer-links');
   fl.innerHTML = '';
