@@ -408,7 +408,8 @@ footer a{color:var(--ink)}
         el('div', {'class': 'host', text: t.host}),
         el('h3', {text: t.name}),
         el('p', {text: t.release}),
-        lineup
+        lineup,
+        extraPhotos(t, t.name)
       ])
     ]));
   });

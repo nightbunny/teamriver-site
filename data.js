@@ -29,8 +29,10 @@ window.SITE = {
       name: "VAMOS! Tour",
       host: "Whisnu Santika & friends",
       lineup: ["Whisnu Santika", "HBRP", "Keebo", "MC Spyder"],
-      release: "Single · 2026",
-      youtube: "Mf9khXQHvxY", video: "", poster: ""
+      release: "Single · 2026 · 8 stops",
+      youtube: "Mf9khXQHvxY", video: "", poster: "media/vamos-tour-1.jpg",
+      photos: ["media/vamos-tour-1.jpg", "media/vamos-tour-2.jpg", "media/vamos-tour-3.jpg", "media/vamos-tour-4.jpg", "media/vamos-tour-5.jpg", "media/vamos-tour-6.jpg", "media/vamos-tour-7.jpg", "media/vamos-tour-8.jpg", "media/vamos-tour-9.jpg", "media/vamos-tour-10.jpg", "media/vamos-tour-11.jpg", "media/vamos-tour-12.jpg"],
+      credit: "Photos: @klchristianyonathan via @riverdhan", source: "https://www.instagram.com/p/DYMsmoTGcjG/"
     },
     {
       name: "We Like To Party Tour",
