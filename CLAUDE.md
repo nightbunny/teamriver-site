@@ -6,7 +6,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 - `index.html` — layout, styles and rendering script. Change only for design or structure changes.
 - `data.js` — ALL content: contact details, portfolio cards, release tours, packages. Routine updates happen here.
 - `media/` — compressed images and short clips. Keep each file under ~20 MB; full-length show videos go on YouTube and are referenced by ID in `data.js`.
-- `favicon.svg` — the red drop marker.
+- `favicon.svg` — the purple drop marker.
 
 ## Brand rules
 - Black background (#060606), Royal Purple (#8B3DFF logo, #9B5CFF UI) as the only accent, white/lavender text, smoke grey (#9A9A9A).
