@@ -11,7 +11,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 ## Brand rules
 - Black background (#060606), Royal Purple (#8B3DFF logo, #9B5CFF UI) as the only accent, white/lavender text, smoke grey (#9A9A9A).
 - Fonts: Unbounded 800 (display), Space Grotesk (body), JetBrains Mono (labels).
-- Logo: "TEAM RI▼ER" — the V is a purple downward triangle (drop marker); text is chrome with a sharp dark horizon band through the middle (logo.svg). Never make the triangle red or pink. Tagline: "The crew behind the drop."
+- Logo: "TEAM RI▼ER" — the V is a purple downward triangle (drop marker); text is plain white (#F2F2F2) with a sharp dark cut (#3A3A44) through the middle (logo.svg); in print the cut is left open. Never make the triangle red or pink. Tagline: "The crew behind the drop."
 - Artist names are portfolio credits: factual wording ("Visuals for X"), never "partner" or "official".
 
 ## Updating
