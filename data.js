@@ -112,13 +112,13 @@ window.SITE = {
       name: "CLUB",
       for: "Club nights, single DJ",
       crew: "1 VJ",
-      items: ["Own media server and controller", "Curated loop library", "Artist logo intro"]
+      items: ["Own media server and controller", "Premium and original loop library", "Artist logo intro"]
     },
     {
       name: "ARTIST SHOW",
       for: "Headline DJ sets, b2b, tours",
       crew: "VJ + lighting operator",
-      items: ["Artist logo loops and intro", "Timecode-synced cues from CDJs or Serato", "Show file prepared before the date"]
+      items: ["Custom visuals and logo intro for the artist", "Timecode-synced cues from CDJs or Serato", "Show file prepared before the date"]
     },
     {
       name: "STAGE",
