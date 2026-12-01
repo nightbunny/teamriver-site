@@ -25,6 +25,11 @@ a{color:inherit}
 img,video{display:block;max-width:100%}
 .wrap{width:var(--wrap);margin-inline:auto}
 .label{font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.logo{display:block;margin:0;line-height:0}
+.logo img{display:block;width:100%;height:auto}
+.logo-nav{width:160px}
+.logo-hero{width:min(1100px,88vw)}
+.logo-foot{width:200px}
 .drop{display:inline-block;width:.78em;height:.73em;margin:0 .03em;vertical-align:baseline}
 .drop polygon{fill:var(--red)}
 .wordmark{font-family:var(--display);font-weight:800;line-height:1;white-space:nowrap;letter-spacing:.01em}
@@ -134,7 +139,7 @@ footer a{color:var(--ink)}
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="TEAM RIVER home">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</a>
+    <a class="logo logo-nav" href="#top"><img src="logo.svg" alt="TEAM RIVER home" width="150" height="16"></a>
     <ul>
       <li><a href="#artists">Artists</a></li>
       <li><a href="#tours">Tours</a></li>
@@ -149,7 +154,7 @@ footer a{color:var(--ink)}
   <header class="hero">
     <canvas id="streaks" aria-hidden="true"></canvas>
     <div class="hero-inner wrap">
-      <h1 class="wordmark" aria-label="TEAM RIVER">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</h1>
+      <h1 class="logo logo-hero"><img src="logo.svg" alt="TEAM RIVER" width="1100" height="118"></h1>
       <p class="tagline">THE CREW BEHIND THE DROP</p>
       <p class="hero-sub">VJ &amp; lighting crew for concerts, festivals, clubs and corporate events across Indonesia. Fully equipped, on the beat, with content we make ourselves.</p>
       <div class="hero-cta">
@@ -235,7 +240,7 @@ footer a{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <div class="wordmark">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</div>
+    <div class="logo logo-foot"><img src="logo.svg" alt="TEAM RIVER" width="200" height="22"></div>
     <p id="footer-links"></p>
   </div>
 </footer>
