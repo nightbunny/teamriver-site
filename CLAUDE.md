@@ -6,10 +6,10 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 - `index.html` — layout, styles and rendering script. Change only for design or structure changes.
 - `data.js` — ALL content: contact details, portfolio cards, release tours, packages. Routine updates happen here.
 - `media/` — compressed images and short clips. Keep each file under ~20 MB; full-length show videos go on YouTube and are referenced by ID in `data.js`.
-- `favicon.svg` — the purple drop marker.
+- `favicon.svg` — white drop marker on black (the red triangle is only used inside the wordmark).
 
 ## Brand rules
-- Black background (#060606), Royal Purple (#8B3DFF logo, #9B5CFF UI) as the only accent, white/lavender text, smoke grey (#9A9A9A).
+- Black background (#060606), Signal Red (#FF2A2A logo + UI, hover #FF5A5A) as the only accent, white text, smoke grey (#9A9A9A).
 - Fonts: Unbounded 800 (display), Space Grotesk (body), JetBrains Mono (labels).
 - Logo: "TEAM RI▼ER" — the V is a red (#FF2A2A) downward triangle (drop marker), only ever inside the wordmark; text is plain white (#F2F2F2) with a sharp dark cut (#3A3A44) through the middle (logo.svg); in print the cut is left open. Tagline: "The crew behind the drop."
 - Artist names are portfolio credits: factual wording ("Visuals for X"), never "partner" or "official".
