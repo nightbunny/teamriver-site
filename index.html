@@ -448,7 +448,9 @@ footer a{color:var(--ink)}
   var form = document.getElementById('brief');
   var note = document.getElementById('form-note');
   var sendBtn = document.getElementById('send-btn');
-  if (!waLink){ sendBtn.textContent = 'Copy brief & open Instagram'; note.textContent = 'Copies your brief, then opens our Instagram so you can paste it in a DM.'; }
+  // booking goes by email first, then WhatsApp, then Instagram DM
+  if (C.email){ sendBtn.textContent = 'Send by email'; note.innerHTML = ''; note.appendChild(document.createTextNode('Opens your email app with the brief filled in. Or write to us directly at ')); note.appendChild(el('a', {href: 'mailto:' + C.email, text: C.email})); note.appendChild(document.createTextNode('.')); }
+  else if (!waLink){ sendBtn.textContent = 'Copy brief & open Instagram'; note.textContent = 'Copies your brief, then opens our Instagram so you can paste it in a DM.'; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var f = new FormData(form);
@@ -460,6 +462,11 @@ footer a{color:var(--ink)}
       'Event type: ' + (f.get('type') || '-') + '\n' +
       'Artist(s): ' + (f.get('artist') || '-') + '\n' +
       'Notes: ' + (f.get('notes') || '-');
+    if (C.email){
+      var subject = 'Booking inquiry' + (f.get('date') ? ' · ' + f.get('date') : '') + (f.get('venue') ? ' · ' + f.get('venue') : '');
+      window.location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg.replace('Halo TEAM RIVER! Booking inquiry:\n', 'Hi TEAM RIVER,\n\n') + '\n');
+      return;
+    }
     if (waLink){ window.open(waLink + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); return; }
     var done = function(){ note.textContent = 'Brief copied. Paste it in our Instagram DM.'; window.open(igLink, '_blank', 'noopener'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, done); else done();
