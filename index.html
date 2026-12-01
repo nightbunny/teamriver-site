@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{
-  --bg:#060606; --bg2:#0D0D0D; --line:#1E1E1E; --ink:#EDEDED; --smoke:#9A9A9A; --red:#FF2A2A;
+  --bg:#060606; --bg2:#0D0D0D; --line:#1E1E1E; --ink:#EDEDED; --smoke:#9A9A9A; --red:#9B5CFF;
   --display:'Unbounded',system-ui,sans-serif; --body:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   --wrap:min(1240px, calc(100% - 48px));
 }
@@ -38,8 +38,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,54px);l
 section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
 .btn:hover{border-color:var(--ink)}
-.btn-red{background:var(--red);border-color:var(--red);color:#060606;font-weight:600}
-.btn-red:hover{background:#ff4b4b;border-color:#ff4b4b}
+.btn-red{background:var(--red);border-color:var(--red);color:#FFFFFF;font-weight:600}
+.btn-red:hover{background:#AE7BFF;border-color:#AE7BFF}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* nav */
@@ -70,9 +70,9 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .media{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 .media video,.media img,.media iframe{width:100%;height:100%;object-fit:cover;border:0}
 .media .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;color:var(--ink)}
-.media .play span{width:64px;height:64px;border-radius:50%;background:rgba(255,42,42,.92);display:flex;align-items:center;justify-content:center}
+.media .play span{width:64px;height:64px;border-radius:50%;background:rgba(139,61,255,.92);display:flex;align-items:center;justify-content:center}
 .soon{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--smoke);text-transform:uppercase;background:
-  repeating-linear-gradient(to bottom, rgba(255,42,42,.0) 0 9px, rgba(255,42,42,.09) 9px 12px), #050505}
+  repeating-linear-gradient(to bottom, rgba(139,61,255,.0) 0 9px, rgba(139,61,255,.09) 9px 12px), #050505}
 .soon::before{content:"";position:absolute;left:0;right:0;top:46%;height:3px;background:var(--red);opacity:.75;animation:sweep 6s linear infinite;transform-origin:left}
 @keyframes sweep{0%{transform:scaleX(0);opacity:0}15%{opacity:.8}60%{transform:scaleX(1);opacity:.5}100%{transform:scaleX(1);opacity:0}}
 .ig-tag{position:absolute;left:14px;bottom:12px;background:rgba(6,6,6,.78);padding:6px 11px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;pointer-events:none}
@@ -345,7 +345,7 @@ footer a{color:var(--ink)}
         media.appendChild(yi);
       }
       var b = el('button', {'class': 'play', type: 'button', 'aria-label': 'Play ' + label + ' clip'});
-      b.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#060606"/></svg></span>';
+      b.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#FFFFFF"/></svg></span>';
       b.addEventListener('click', function(){
         media.innerHTML = '';
         media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: label + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
@@ -357,7 +357,7 @@ footer a{color:var(--ink)}
       gt.innerHTML = '<b>&#9660;</b> ' + w.photos.length + ' photos';
       media.appendChild(gt);
       var bg = el('button', {'class': 'play', type: 'button', 'aria-label': 'View ' + label + ' photos'});
-      bg.innerHTML = '<span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#060606"/><rect x="12" y="1" width="9" height="9" fill="#060606"/><rect x="1" y="12" width="9" height="9" fill="#060606"/><rect x="12" y="12" width="9" height="9" fill="#060606"/></svg></span>';
+      bg.innerHTML = '<span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#FFFFFF"/><rect x="12" y="1" width="9" height="9" fill="#FFFFFF"/><rect x="1" y="12" width="9" height="9" fill="#FFFFFF"/><rect x="12" y="12" width="9" height="9" fill="#FFFFFF"/></svg></span>';
       bg.addEventListener('click', function(){ openGallery(w, label, bg); });
       media.appendChild(bg);
     } else if (w.instagram){
@@ -368,7 +368,7 @@ footer a{color:var(--ink)}
       tag.innerHTML = '<b>&#9660;</b> ' + (ig.user ? '@' + ig.user + ' · ' : '') + 'Instagram';
       media.appendChild(tag);
       var bi = el('button', {'class': 'play', type: 'button', 'aria-label': 'Watch ' + label + ' on Instagram'});
-      bi.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#060606"/></svg></span>';
+      bi.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#FFFFFF"/></svg></span>';
       bi.addEventListener('click', function(){ openInstagram(ig, bi); });
       media.appendChild(bi);
     } else if (w.video){
@@ -502,9 +502,9 @@ footer a{color:var(--ink)}
       var cx = W / 2 + L.side * dist;
       var x0 = cx - L.side * L.len;
       var g = ctx.createLinearGradient(x0, 0, cx, 0);
-      g.addColorStop(0, 'rgba(255,42,42,0)');
-      g.addColorStop(0.85, 'rgba(255,42,42,' + (0.75 * a).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(255,190,180,' + (0.9 * a).toFixed(3) + ')');
+      g.addColorStop(0, 'rgba(139,61,255,0)');
+      g.addColorStop(0.85, 'rgba(139,61,255,' + (0.75 * a).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(225,210,255,' + (0.9 * a).toFixed(3) + ')');
       ctx.fillStyle = g;
       ctx.fillRect(Math.min(x0, cx), L.y, Math.abs(cx - x0), L.thick);
     }
