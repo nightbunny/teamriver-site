@@ -499,6 +499,10 @@ footer a{color:var(--ink)}
     showPack(0);
   }
 
+  // hide menu links whose section has nothing to show
+  function syncNav(){ [].forEach.call(document.querySelectorAll('nav a[href^="#"]'), function(a){ var t = document.querySelector(a.getAttribute('href')); var li = a.closest('li'); if (t && li) li.hidden = !!t.hidden; }); }
+  setTimeout(syncNav, 0);
+
   // tours
   var tg = document.getElementById('tour-grid');
   (S.tours || []).forEach(function(t){

@@ -44,38 +44,7 @@ window.SITE = {
   // Same clip options as the work cards below (youtube / video / poster).
   // "Logo loops": content-creation portfolio. Watermarked web previews in media/content
   // (960x540, one loop each). type = FLOAT / BUILD / DROP.
-  content: [
-    {
-      artist: "BRAVY",
-      clips: [
-        { name: "Aurora", type: "FLOAT", video: "media/content/bravy-aurora.mp4", poster: "media/content/bravy-aurora.jpg" },
-        { name: "Eclipse", type: "FLOAT", video: "media/content/bravy-eclipse.mp4", poster: "media/content/bravy-eclipse.jpg" },
-        { name: "Star Trails", type: "FLOAT", video: "media/content/bravy-startrails.mp4", poster: "media/content/bravy-startrails.jpg" },
-        { name: "Arches", type: "BUILD", video: "media/content/bravy-arches.mp4", poster: "media/content/bravy-arches.jpg" },
-        { name: "Split-Flap", type: "BUILD", video: "media/content/bravy-splitflap.mp4", poster: "media/content/bravy-splitflap.jpg" },
-        { name: "Chains", type: "DROP", video: "media/content/bravy-chains.mp4", poster: "media/content/bravy-chains.jpg" },
-        { name: "Sticker Peel", type: "DROP", video: "media/content/bravy-stickerpeel.mp4", poster: "media/content/bravy-stickerpeel.jpg" },
-        { name: "Split", type: "DROP", video: "media/content/bravy-split.mp4", poster: "media/content/bravy-split.jpg" },
-        { name: "Rift", type: "DROP", video: "media/content/bravy-rift.mp4", poster: "media/content/bravy-rift.jpg" },
-        { name: "Fireworks", type: "DROP", video: "media/content/bravy-fireworks.mp4", poster: "media/content/bravy-fireworks.jpg" },
-        { name: "Weld Burst", type: "DROP", video: "media/content/bravy-weldburst.mp4", poster: "media/content/bravy-weldburst.jpg" },
-        { name: "Fire & Ice", type: "DROP", video: "media/content/bravy-fireice.mp4", poster: "media/content/bravy-fireice.jpg" }
-      ]
-    },
-    {
-      artist: "KEEBO",
-      clips: [
-        { name: "Swoosh Scanners", type: "BUILD", video: "media/content/keebo-swooshscanners.mp4", poster: "media/content/keebo-swooshscanners.jpg" },
-        { name: "Glint Sweeps", type: "BUILD", video: "media/content/keebo-glintsweeps.mp4", poster: "media/content/keebo-glintsweeps.jpg" },
-        { name: "Field Lines", type: "BUILD", video: "media/content/keebo-fieldlines.mp4", poster: "media/content/keebo-fieldlines.jpg" },
-        { name: "Spark Burst", type: "DROP", video: "media/content/keebo-sparkburst.mp4", poster: "media/content/keebo-sparkburst.jpg" },
-        { name: "Magnet Pull", type: "DROP", video: "media/content/keebo-magnetpull.mp4", poster: "media/content/keebo-magnetpull.jpg" },
-        { name: "Lightning Strike", type: "DROP", video: "media/content/keebo-lightning.mp4", poster: "media/content/keebo-lightning.jpg" },
-        { name: "Ribbon Whip", type: "DROP", video: "media/content/keebo-ribbonwhip.mp4", poster: "media/content/keebo-ribbonwhip.jpg" },
-        { name: "Tear Off", type: "DROP", video: "media/content/keebo-tearoff.mp4", poster: "media/content/keebo-tearoff.jpg" }
-      ]
-    }
-  ],
+  content: [],
 
   tours: [
     {
