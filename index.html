@@ -83,6 +83,18 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
   repeating-linear-gradient(to bottom, rgba(255,42,42,.0) 0 9px, rgba(255,42,42,.09) 9px 12px), #050505}
 .soon::before{content:"";position:absolute;left:0;right:0;top:46%;height:3px;background:var(--red);opacity:.75;animation:sweep 6s linear infinite;transform-origin:left}
 @keyframes sweep{0%{transform:scaleX(0);opacity:0}15%{opacity:.8}60%{transform:scaleX(1);opacity:.5}100%{transform:scaleX(1);opacity:0}}
+.ig-tag{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;pointer-events:none}
+.ig-tag b{color:var(--red);font-weight:400}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lightbox .lb-box{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(460px,100%)}
+.lightbox .lb-frame{width:100%;height:min(80vh,620px);max-height:80vh;background:#fff;border-radius:12px;overflow:hidden}
+.lightbox .lb-hint{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.lightbox .lb-hint[hidden]{display:none}
+.lightbox iframe{width:100%;height:100%;border:0;display:block}
+.lightbox .lb-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0d0d0d;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.lightbox .lb-link{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.lightbox .lb-link a{color:var(--smoke)}
 .card-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px}
 .card-body h3{margin:0;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em}
 .card-body p{margin:0;color:var(--smoke);font-size:15px}
@@ -245,6 +257,14 @@ footer a{color:var(--ink)}
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Instagram post" hidden>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-box">
+    <div class="lb-hint" hidden></div>
+    <div class="lb-frame"></div>
+    <div class="lb-link"><a target="_blank" rel="noopener">Open on Instagram &#8599;</a></div>
+  </div>
+</div>
 <script src="data.js"></script>
 <script>
 (function(){
@@ -265,6 +285,40 @@ footer a{color:var(--ink)}
     al.appendChild(el('li', {text: a, 'class': / x /i.test(a) ? 'b2b' : ''}));
   });
 
+  // Instagram posts: paste the full post link in data.js; it opens in a pop-up over the page
+  function parseInstagram(url){
+    var m = String(url).match(/instagram\.com\/(?:([A-Za-z0-9._]+)\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/);
+    var slide = String(url).match(/img_index=(\d+)/);
+    if (!m) return {code: url, kind: 'p', user: '', slide: ''};
+    return {user: m[1] && ['p','reel','tv'].indexOf(m[1]) < 0 ? m[1] : '', kind: m[2], code: m[3], slide: slide ? slide[1] : ''};
+  }
+  var lbox = document.getElementById('lightbox'), lbFrame = lbox.querySelector('.lb-frame'), lbLink = lbox.querySelector('.lb-link a'), lbHint = lbox.querySelector('.lb-hint'), lbReturn = null;
+  function openInstagram(ig, from){
+    var q = ig.slide ? '?img_index=' + ig.slide : '';
+    lbFrame.innerHTML = '';
+    lbFrame.style.height = '';
+    lbHint.hidden = !(ig.slide && ig.slide !== '1');
+    lbHint.textContent = 'Swipe to photo ' + ig.slide + ' for our visuals \u2192';
+    lbFrame.appendChild(el('iframe', {src: 'https://www.instagram.com/' + ig.kind + '/' + ig.code + '/embed/' + q, title: 'Instagram post', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: '', loading: 'eager'}));
+    lbLink.href = 'https://www.instagram.com/' + ig.kind + '/' + ig.code + '/' + q;
+    lbReturn = from; lbox.hidden = false; document.body.style.overflow = 'hidden';
+    lbox.querySelector('.lb-close').focus();
+  }
+  function closeLightbox(){
+    if (lbox.hidden) return;
+    lbox.hidden = true; lbFrame.innerHTML = ''; document.body.style.overflow = '';
+    if (lbReturn) lbReturn.focus();
+  }
+  // Instagram's embed reports its height; shrink the pop-up to fit the post
+  window.addEventListener('message', function(e){
+    if (!/instagram\.com$/.test(new URL(e.origin).hostname)) return;
+    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    if (d && d.type === 'MEASURE' && d.details && d.details.height) lbFrame.style.height = Math.ceil(d.details.height) + 'px';
+  });
+  lbox.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lbox.addEventListener('click', function(e){ if (e.target === lbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+
   // shared clip block for work and tour cards
   function buildMedia(w, label){
     var media = el('div', {'class': 'media'});
@@ -278,6 +332,17 @@ footer a{color:var(--ink)}
         media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: label + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
       });
       media.appendChild(b);
+    } else if (w.instagram){
+      var ig = parseInstagram(w.instagram);
+      if (w.poster) media.appendChild(el('img', {src: w.poster, alt: '', loading: 'lazy'}));
+      else media.appendChild(el('div', {'class': 'soon'}));
+      var tag = el('div', {'class': 'ig-tag'});
+      tag.innerHTML = '<b>&#9660;</b> ' + (ig.user ? '@' + ig.user + ' · ' : '') + 'Instagram';
+      media.appendChild(tag);
+      var bi = el('button', {'class': 'play', type: 'button', 'aria-label': 'Watch ' + label + ' on Instagram'});
+      bi.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#060606"/></svg></span>';
+      bi.addEventListener('click', function(){ openInstagram(ig, bi); });
+      media.appendChild(bi);
     } else if (w.video){
       var v = el('video', {src: w.video, muted: '', loop: '', playsinline: '', autoplay: '', preload: 'metadata'});
       if (w.poster) v.setAttribute('poster', w.poster);
@@ -309,7 +374,7 @@ footer a{color:var(--ink)}
   // work
   var wg = document.getElementById('work-grid');
   // cards with a clip first, then "coming soon" cards (original order kept within each group)
-  var hasClip = function(w){ return !!(w.youtube || w.video); };
+  var hasClip = function(w){ return !!(w.youtube || w.instagram || w.video); };
   var work = (S.work || []).filter(hasClip).concat((S.work || []).filter(function(w){ return !hasClip(w); }));
   work.forEach(function(w){
     wg.appendChild(el('article', {'class': 'card'}, [

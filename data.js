@@ -57,6 +57,7 @@ window.SITE = {
 
   // Portfolio cards. For each show:
   //   youtube: the video ID from a YouTube link (youtube.com/watch?v=THIS_PART), or
+  //   instagram: the full link of an Instagram post or reel (opens in a pop-up), or
   //   video:   a short compressed .mp4 in /media (e.g. "media/bravy.mp4"), or
   //   leave both empty to show a "clip coming soon" card.
   //   venue:   optional venue/event name shown under the artist.
@@ -70,7 +71,7 @@ window.SITE = {
     { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
     { artist: "Bravy x Keebo",      role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
     { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         venue: "Scream or Dance", youtube: "fWUeKjOZoXU", video: "", poster: "" },
-    { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
+    { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B show",         instagram: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/?img_index=5", youtube: "", video: "", poster: "" },
     { artist: "Bravy x Mister Aloy", role: "Visuals",          type: "B2B show",         youtube: "", video: "", poster: "" }
   ],
 
