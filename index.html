@@ -81,6 +81,11 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .card-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px}
 .card-body h3{margin:0;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em}
 .card-body p{margin:0;color:var(--smoke);font-size:15px}
+.tour-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.tour .card-body{gap:8px;padding:22px 22px 26px}
+.tour .host{color:var(--red);font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.lineup{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lineup span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink)}
 
 /* why */
 .why-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -140,6 +145,7 @@ footer a{color:var(--ink)}
     <a class="wordmark" href="#top" aria-label="TEAM RIVER home">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</a>
     <ul>
       <li><a href="#artists">Artists</a></li>
+      <li><a href="#tours">Tours</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#crew">Crew</a></li>
@@ -170,6 +176,15 @@ footer a{color:var(--ink)}
       <div class="rooms" aria-label="Event types">
         <span>Clubs</span><span>Festivals</span><span>Concerts</span><span>B2B shows</span><span>Corporate &amp; government</span>
       </div>
+    </div>
+  </section>
+
+  <section id="tours">
+    <div class="wrap">
+      <div class="label">Release tours</div>
+      <h2>On tour with the release</h2>
+      <p class="lead">Visuals for single-release tours, built around each track and the artists on it.</p>
+      <div class="grid tour-grid" id="tour-grid"></div>
     </div>
   </section>
 
@@ -262,18 +277,17 @@ footer a{color:var(--ink)}
     al.appendChild(el('li', {text: a, 'class': / x /i.test(a) ? 'b2b' : ''}));
   });
 
-  // work
-  var wg = document.getElementById('work-grid');
-  (S.work || []).forEach(function(w){
+  // shared clip block for work and tour cards
+  function buildMedia(w, label){
     var media = el('div', {'class': 'media'});
     if (w.youtube){
       if (w.poster) media.appendChild(el('img', {src: w.poster, alt: '', loading: 'lazy'}));
       else media.appendChild(el('img', {src: 'https://i.ytimg.com/vi/' + w.youtube + '/hqdefault.jpg', alt: '', loading: 'lazy'}));
-      var b = el('button', {'class': 'play', type: 'button', 'aria-label': 'Play ' + w.artist + ' clip'});
+      var b = el('button', {'class': 'play', type: 'button', 'aria-label': 'Play ' + label + ' clip'});
       b.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#060606"/></svg></span>';
       b.addEventListener('click', function(){
         media.innerHTML = '';
-        media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: w.artist + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
+        media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: label + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
       });
       media.appendChild(b);
     } else if (w.video){
@@ -284,8 +298,31 @@ footer a{color:var(--ink)}
     } else {
       media.appendChild(el('div', {'class': 'soon', text: 'Clip coming soon'}));
     }
+    return media;
+  }
+
+  // tours
+  var tg = document.getElementById('tour-grid');
+  (S.tours || []).forEach(function(t){
+    var lineup = el('div', {'class': 'lineup'});
+    (t.lineup || []).forEach(function(a){ lineup.appendChild(el('span', {text: a})); });
+    tg.appendChild(el('article', {'class': 'card tour'}, [
+      buildMedia(t, t.name),
+      el('div', {'class': 'card-body'}, [
+        el('div', {'class': 'host', text: t.host}),
+        el('h3', {text: t.name}),
+        el('p', {text: t.release}),
+        lineup
+      ])
+    ]));
+  });
+  if (!(S.tours || []).length) document.getElementById('tours').hidden = true;
+
+  // work
+  var wg = document.getElementById('work-grid');
+  (S.work || []).forEach(function(w){
     wg.appendChild(el('article', {'class': 'card'}, [
-      media,
+      buildMedia(w, w.artist),
       el('div', {'class': 'card-body'}, [
         el('h3', {text: w.artist}),
         el('p', {text: [w.type, w.role].filter(Boolean).join(' · ')})

@@ -20,9 +20,39 @@ window.SITE = {
     "Keebo",
     "Whisnu Santika",
     "HBRP",
+    "Adnan Veron",
     "Bravy x ROB$TEE",
     "Keebo x East Blake",
-    "Bravy x Keebo"
+    "Bravy x Keebo",
+    "Bravy x DNA",
+    "Bravy x JayJax",
+    "Bravy x Mister Aloy"
+  ],
+
+  // Music release tours. lineup = the artists credited on the release.
+  // Same clip options as the work cards below (youtube / video / poster).
+  tours: [
+    {
+      name: "OLÉ OLÉ Tour",
+      host: "Adnan Veron & friends",
+      lineup: ["Keebo", "Adnan Veron", "Erga", "Liquid Silva"],
+      release: "Single · 2026",
+      youtube: "", video: "", poster: ""
+    },
+    {
+      name: "VAMOS! Tour",
+      host: "Whisnu Santika & friends",
+      lineup: ["Whisnu Santika", "HBRP", "Keebo", "MC Spyder"],
+      release: "Single · 2026",
+      youtube: "", video: "", poster: ""
+    },
+    {
+      name: "We Like To Party Tour",
+      host: "Bravy & friends",
+      lineup: ["Keebo", "Bravy", "Mister Aloy"],
+      release: "Single · 2025 · Package Records",
+      youtube: "", video: "", poster: ""
+    }
   ],
 
   // Portfolio cards. For each show:
@@ -37,7 +67,10 @@ window.SITE = {
     { artist: "HBRP",               role: "Visuals",           type: "Headline show",    youtube: "", video: "", poster: "" },
     { artist: "Bravy x ROB$TEE",    role: "Custom visual pack", type: "B2B show",        youtube: "", video: "", poster: "" },
     { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
-    { artist: "Bravy x Keebo",      role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" }
+    { artist: "Bravy x Keebo",      role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
+    { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
+    { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
+    { artist: "Bravy x Mister Aloy", role: "Visuals",          type: "B2B show",         youtube: "", video: "", poster: "" }
   ],
 
   packages: [
