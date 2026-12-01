@@ -4,7 +4,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 
 ## Files
 - `index.html` — layout, styles and rendering script. Change only for design or structure changes.
-- `data.js` — ALL content: contact details, artist list, portfolio cards, release tours, packages. Routine updates happen here.
+- `data.js` — ALL content: contact details, portfolio cards, release tours, packages. Routine updates happen here.
 - `media/` — compressed images and short clips. Keep each file under ~20 MB; full-length show videos go on YouTube and are referenced by ID in `data.js`.
 - `favicon.svg` — the red drop marker.
 

@@ -14,22 +14,6 @@ window.SITE = {
     founderInstagram: "riverdhan"
   },
 
-  // Big names shown in the "Artists we've worked with" wall.
-  artists: [
-    "Bravy",
-    "Keebo",
-    "Whisnu Santika",
-    "HBRP",
-    "Adnan Veron",
-    "Bravy x ROB$TEE",
-    "Keebo x East Blake",
-    "Bravy x Keebo",
-    "Bravy x DNA",
-    "Bravy x JayJax",
-    "Bravy x Mister Aloy",
-    "Bravy x Ibot"
-  ],
-
   // Music release tours. lineup = the artists credited on the release.
   // Same clip options as the work cards below (youtube / video / poster).
   tours: [

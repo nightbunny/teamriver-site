@@ -62,14 +62,6 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .hero-sub{color:var(--smoke);max-width:560px;margin:4px 0 0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px}
 
-/* artists */
-.artists-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:44px;font-family:var(--display);font-weight:800;font-size:clamp(26px,4.6vw,64px);line-height:1.15}
-.artists-list li{list-style:none;display:flex;align-items:center;gap:26px}
-.artists-list li:not(:last-child)::after{content:"";width:.34em;height:.3em;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%)}
-.artists-list ul{display:contents}
-.artists-list .b2b{color:var(--smoke)}
-.rooms{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.rooms span{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--smoke)}
 
 /* work */
 .grid{display:grid;gap:22px;margin-top:48px}
@@ -160,9 +152,8 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <a class="logo logo-nav" href="#top"><img src="logo.svg" alt="TEAM RIVER home" width="150" height="16"></a>
     <ul>
-      <li><a href="#artists">Artists</a></li>
-      <li><a href="#tours">Tours</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#tours">Tours</a></li>
       <li><a href="#services">Services</a></li>
     </ul>
     <a class="btn btn-red" href="#book">Book us</a>
@@ -183,14 +174,12 @@ footer a{color:var(--ink)}
     </div>
   </header>
 
-  <section id="artists">
+  <section id="work">
     <div class="wrap">
       <div class="label">Portfolio</div>
-      <h2>Artists we've worked with</h2>
-      <div class="artists-list"><ul id="artist-list"></ul></div>
-      <div class="rooms" aria-label="Event types">
-        <span>Clubs</span><span>Festivals</span><span>Concerts</span><span>B2B shows</span><span>Corporate &amp; government</span>
-      </div>
+      <h2>On the wall</h2>
+      <p class="lead">Moments from shows we've run, filmed from the booth and the floor.</p>
+      <div class="grid work-grid" id="work-grid"></div>
     </div>
   </section>
 
@@ -200,15 +189,6 @@ footer a{color:var(--ink)}
       <h2>On tour with the release</h2>
       <p class="lead">Visuals for single-release tours, built around each track and the artists on it.</p>
       <div class="grid tour-grid" id="tour-grid"></div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="label">Work</div>
-      <h2>On the wall</h2>
-      <p class="lead">Moments from shows we've run, filmed from the booth and the floor.</p>
-      <div class="grid work-grid" id="work-grid"></div>
     </div>
   </section>
 
@@ -285,12 +265,6 @@ footer a{color:var(--ink)}
   }
   var waLink = C.whatsapp ? 'https://wa.me/' + C.whatsapp.replace(/\D/g, '') : '';
   var igLink = 'https://instagram.com/' + (C.instagram || 'teamriver.id');
-
-  // artists
-  var al = document.getElementById('artist-list');
-  (S.artists || []).forEach(function(a){
-    al.appendChild(el('li', {text: a, 'class': / x /i.test(a) ? 'b2b' : ''}));
-  });
 
   // Instagram posts: paste the full post link in data.js; it opens in a pop-up over the page
   function parseInstagram(url){
