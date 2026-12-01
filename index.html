@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEAM RIVER — VJ &amp; Lighting Crew, Indonesia</title>
+<meta name="description" content="TEAM RIVER is a VJ and lighting crew for concerts, festivals, clubs and corporate events across Indonesia. Visuals for Bravy, Keebo, Whisnu Santika and HBRP.">
+<meta property="og:title" content="TEAM RIVER — The crew behind the drop">
+<meta property="og:description" content="VJ &amp; lighting crew for concerts, festivals, clubs and corporate events across Indonesia.">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#060606; --bg2:#0D0D0D; --line:#1E1E1E; --ink:#EDEDED; --smoke:#9A9A9A; --red:#FF2A2A;
+  --display:'Unbounded',system-ui,sans-serif; --body:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --wrap:min(1240px, calc(100% - 48px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{width:var(--wrap);margin-inline:auto}
+.label{font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.drop{display:inline-block;width:.78em;height:.73em;margin:0 .03em;vertical-align:baseline}
+.drop polygon{fill:var(--red)}
+.wordmark{font-family:var(--display);font-weight:800;line-height:1;white-space:nowrap;letter-spacing:.01em}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,54px);line-height:1.08;margin:14px 0 0;letter-spacing:.01em}
+.lead{color:var(--smoke);max-width:640px;margin:18px 0 0;font-size:18px}
+section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--ink)}
+.btn-red{background:var(--red);border-color:var(--red);color:#060606;font-weight:600}
+.btn-red:hover{background:#ff4b4b;border-color:#ff4b4b}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(6,6,6,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.nav .wordmark{font-size:19px;text-decoration:none}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--smoke)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:12px}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border-top:0;padding:120px 0 80px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(6,6,6,.55) 0%, rgba(6,6,6,0) 55%), linear-gradient(to bottom, rgba(6,6,6,0) 70%, var(--bg) 100%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:26px}
+.hero .wordmark{font-size:clamp(34px,8.6vw,138px);margin:0}
+.tagline{font-family:var(--mono);font-size:clamp(11px,1.3vw,17px);letter-spacing:.42em;color:var(--ink);opacity:.8;margin:0;padding-left:.42em}
+.hero-sub{color:var(--smoke);max-width:560px;margin:4px 0 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px}
+
+/* artists */
+.artists-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:44px;font-family:var(--display);font-weight:800;font-size:clamp(26px,4.6vw,64px);line-height:1.15}
+.artists-list li{list-style:none;display:flex;align-items:center;gap:26px}
+.artists-list li:not(:last-child)::after{content:"";width:.34em;height:.3em;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%)}
+.artists-list ul{display:contents}
+.artists-list .b2b{color:var(--smoke)}
+.rooms{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.rooms span{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--smoke)}
+
+/* work */
+.grid{display:grid;gap:22px;margin-top:48px}
+.work-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.media{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.media video,.media img,.media iframe{width:100%;height:100%;object-fit:cover;border:0}
+.media .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;color:var(--ink)}
+.media .play span{width:64px;height:64px;border-radius:50%;background:rgba(255,42,42,.92);display:flex;align-items:center;justify-content:center}
+.soon{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--smoke);text-transform:uppercase;background:
+  repeating-linear-gradient(to bottom, rgba(255,42,42,.0) 0 9px, rgba(255,42,42,.09) 9px 12px), #050505}
+.soon::before{content:"";position:absolute;left:0;right:0;top:46%;height:3px;background:var(--red);opacity:.75;animation:sweep 6s linear infinite;transform-origin:left}
+@keyframes sweep{0%{transform:scaleX(0);opacity:0}15%{opacity:.8}60%{transform:scaleX(1);opacity:.5}100%{transform:scaleX(1);opacity:0}}
+.card-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px}
+.card-body h3{margin:0;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em}
+.card-body p{margin:0;color:var(--smoke);font-size:15px}
+
+/* why */
+.why-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.why{border-top:2px solid var(--red);padding-top:22px}
+.why .num{font-family:var(--mono);font-size:13px;color:var(--red);letter-spacing:.2em}
+.why h3{font-family:var(--display);font-weight:800;font-size:22px;margin:10px 0 10px}
+.why p{margin:0;color:var(--smoke)}
+
+/* packages */
+.pack-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pack{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.pack h3{margin:0;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.03em}
+.pack .for{color:var(--ink);margin:0}
+.pack .crew{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:4px 0 6px}
+.pack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--smoke);font-size:15px}
+.pack li{padding-left:18px;position:relative}
+.pack li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--red)}
+.pack-note{margin-top:28px;color:var(--smoke)}
+
+/* crew */
+.crew-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.member{display:flex;flex-direction:column;gap:12px}
+.avatar{aspect-ratio:1;border-radius:14px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--display);font-weight:800;font-size:44px;color:#2A2A2A}
+.avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.member h3{margin:0;font-family:var(--display);font-weight:800;font-size:18px}
+.member p{margin:0;color:var(--smoke);font-size:15px}
+
+/* book */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+.contact-lines{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.contact-lines a{font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:14px;display:flex;justify-content:space-between;gap:16px}
+.contact-lines a span:last-child{color:var(--smoke)}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#060606;border:1px solid #2A2A2A;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+form .btn{grid-column:1/-1;justify-self:start}
+.form-note{grid-column:1/-1;margin:0;color:var(--smoke);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:48px 0 56px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer .wordmark{font-size:24px}
+footer p{margin:0;color:var(--smoke);font-size:14px}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.soon::before{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="TEAM RIVER home">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</a>
+    <ul>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#crew">Crew</a></li>
+    </ul>
+    <a class="btn btn-red" href="#book">Book us</a>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <canvas id="streaks" aria-hidden="true"></canvas>
+    <div class="hero-inner wrap">
+      <h1 class="wordmark" aria-label="TEAM RIVER">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</h1>
+      <p class="tagline">THE CREW BEHIND THE DROP</p>
+      <p class="hero-sub">VJ &amp; lighting crew for concerts, festivals, clubs and corporate events across Indonesia. Fully equipped, on the beat, with content we make ourselves.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#book">Book the crew</a>
+        <a class="btn" href="#work">See our work</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="artists">
+    <div class="wrap">
+      <div class="label">Portfolio</div>
+      <h2>Artists we've worked with</h2>
+      <div class="artists-list"><ul id="artist-list"></ul></div>
+      <div class="rooms" aria-label="Event types">
+        <span>Clubs</span><span>Festivals</span><span>Concerts</span><span>B2B shows</span><span>Corporate &amp; government</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="label">Work</div>
+      <h2>On the wall</h2>
+      <p class="lead">Moments from shows we've run, filmed from the booth and the floor.</p>
+      <div class="grid work-grid" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="label">Why TEAM RIVER</div>
+      <h2>One crew. The whole show.</h2>
+      <div class="grid why-grid">
+        <div class="why"><div class="num">01</div><h3>Artist-trusted</h3><p>Regular visuals for some of Indonesia's biggest EDM names, from headline sets to b2b shows.</p></div>
+        <div class="why"><div class="num">02</div><h3>We make what we play</h3><p>Custom 4K loops on a 130 BPM grid, animated artist logos, our own Resolume tools and timecode sync from the DJ's CDJs or Serato.</p></div>
+        <div class="why"><div class="num">03</div><h3>Fully equipped</h3><p>VJs, lighting and presentation operators with their own gear, one contact and one invoice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="label">Services</div>
+      <h2>Pick a package</h2>
+      <div class="grid pack-grid" id="pack-grid"></div>
+      <p class="pack-note">Add-ons: custom intros and logo loops, sponsor stingers, LED previz, equipment, and a recap reel within 72 hours. Ask for our rate card.</p>
+    </div>
+  </section>
+
+  <section id="crew">
+    <div class="wrap">
+      <div class="label">Crew</div>
+      <h2>The people at the booth</h2>
+      <div class="grid crew-grid" id="crew-grid"></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap book">
+      <div>
+        <div class="label">Booking</div>
+        <h2>Tell us about your show</h2>
+        <p class="lead">Send the basics and we'll come back with a quote, usually within 24 hours.</p>
+        <div class="contact-lines" id="contact-lines"></div>
+      </div>
+      <form id="brief" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">Company / EO</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-date">Event date</label><input id="f-date" name="date" type="date"></div>
+        <div class="field"><label for="f-city">City / venue</label><input id="f-city" name="venue"></div>
+        <div class="field"><label for="f-type">Event type</label>
+          <select id="f-type" name="type"><option>Club night</option><option>Artist show / tour</option><option>Festival / concert</option><option>Corporate / government</option><option>Other</option></select></div>
+        <div class="field"><label for="f-artist">Artist(s)</label><input id="f-artist" name="artist"></div>
+        <div class="field full"><label for="f-notes">LED size, lighting, anything else</label><textarea id="f-notes" name="notes"></textarea></div>
+        <button class="btn btn-red" type="submit" id="send-btn">Send via WhatsApp</button>
+        <p class="form-note" id="form-note">This opens WhatsApp with your brief filled in.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wordmark">TEAM RI<svg class="drop" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,92"/></svg>ER</div>
+    <p id="footer-links"></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var S = window.SITE || {};
+  var C = S.contact || {};
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs){ if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function(c){ if (c) n.appendChild(c); });
+    return n;
+  }
+  var waLink = C.whatsapp ? 'https://wa.me/' + C.whatsapp.replace(/\D/g, '') : '';
+  var igLink = 'https://instagram.com/' + (C.instagram || 'teamriver.id');
+
+  // artists
+  var al = document.getElementById('artist-list');
+  (S.artists || []).forEach(function(a){
+    al.appendChild(el('li', {text: a, 'class': / x /i.test(a) ? 'b2b' : ''}));
+  });
+
+  // work
+  var wg = document.getElementById('work-grid');
+  (S.work || []).forEach(function(w){
+    var media = el('div', {'class': 'media'});
+    if (w.youtube){
+      if (w.poster) media.appendChild(el('img', {src: w.poster, alt: '', loading: 'lazy'}));
+      else media.appendChild(el('img', {src: 'https://i.ytimg.com/vi/' + w.youtube + '/hqdefault.jpg', alt: '', loading: 'lazy'}));
+      var b = el('button', {'class': 'play', type: 'button', 'aria-label': 'Play ' + w.artist + ' clip'});
+      b.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#060606"/></svg></span>';
+      b.addEventListener('click', function(){
+        media.innerHTML = '';
+        media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: w.artist + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
+      });
+      media.appendChild(b);
+    } else if (w.video){
+      var v = el('video', {src: w.video, muted: '', loop: '', playsinline: '', autoplay: '', preload: 'metadata'});
+      if (w.poster) v.setAttribute('poster', w.poster);
+      v.muted = true;
+      media.appendChild(v);
+    } else {
+      media.appendChild(el('div', {'class': 'soon', text: 'Clip coming soon'}));
+    }
+    wg.appendChild(el('article', {'class': 'card'}, [
+      media,
+      el('div', {'class': 'card-body'}, [
+        el('h3', {text: w.artist}),
+        el('p', {text: [w.type, w.role].filter(Boolean).join(' · ')})
+      ])
+    ]));
+  });
+
+  // packages
+  var pg = document.getElementById('pack-grid');
+  (S.packages || []).forEach(function(p){
+    var ul = el('ul');
+    (p.items || []).forEach(function(i){ ul.appendChild(el('li', {text: i})); });
+    pg.appendChild(el('article', {'class': 'pack'}, [
+      el('h3', {text: p.name}), el('p', {'class': 'for', text: p.for}), el('p', {'class': 'crew', text: p.crew}), ul
+    ]));
+  });
+
+  // crew
+  var cg = document.getElementById('crew-grid');
+  (S.crew || []).forEach(function(m){
+    var av = el('div', {'class': 'avatar'});
+    if (m.photo) av.appendChild(el('img', {src: m.photo, alt: m.name, loading: 'lazy'}));
+    else av.textContent = m.name.charAt(0);
+    cg.appendChild(el('div', {'class': 'member'}, [av, el('h3', {text: m.name}), el('p', {text: m.role})]));
+  });
+
+  // contact
+  var cl = document.getElementById('contact-lines');
+  function line(href, a, b){
+    var x = el('a', {href: href, target: '_blank', rel: 'noopener'}, [el('span', {text: a}), el('span', {text: b})]);
+    cl.appendChild(x);
+  }
+  if (waLink) line(waLink, 'WhatsApp', '+' + C.whatsapp.replace(/\D/g, ''));
+  if (C.email) { var m = el('a', {href: 'mailto:' + C.email}, [el('span', {text: 'Email'}), el('span', {text: C.email})]); cl.appendChild(m); }
+  line(igLink, 'Instagram', '@' + (C.instagram || 'teamriver.id'));
+  if (C.founderInstagram) line('https://instagram.com/' + C.founderInstagram, 'Founder · Lead VJ', '@' + C.founderInstagram);
+
+  var fl = document.getElementById('footer-links');
+  fl.innerHTML = '';
+  fl.appendChild(document.createTextNode('© ' + new Date().getFullYear() + ' TEAM RIVER · '));
+  fl.appendChild(el('a', {href: igLink, target: '_blank', rel: 'noopener', text: '@' + (C.instagram || 'teamriver.id')}));
+  fl.appendChild(document.createTextNode(' · Visuals & lighting, Indonesia'));
+
+  // booking form → WhatsApp (or Instagram fallback)
+  var form = document.getElementById('brief');
+  var note = document.getElementById('form-note');
+  var sendBtn = document.getElementById('send-btn');
+  if (!waLink){ sendBtn.textContent = 'Copy brief & open Instagram'; note.textContent = 'Copies your brief, then opens our Instagram so you can paste it in a DM.'; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = new FormData(form);
+    var msg = 'Halo TEAM RIVER! Booking inquiry:\n' +
+      'Name: ' + (f.get('name') || '-') + '\n' +
+      'Company/EO: ' + (f.get('org') || '-') + '\n' +
+      'Date: ' + (f.get('date') || '-') + '\n' +
+      'City/venue: ' + (f.get('venue') || '-') + '\n' +
+      'Event type: ' + (f.get('type') || '-') + '\n' +
+      'Artist(s): ' + (f.get('artist') || '-') + '\n' +
+      'Notes: ' + (f.get('notes') || '-');
+    if (waLink){ window.open(waLink + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); return; }
+    var done = function(){ note.textContent = 'Brief copied. Paste it in our Instagram DM.'; window.open(igLink, '_blank', 'noopener'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, done); else done();
+  });
+
+  // hero: red streaks firing out of darkness, mirrored left/right, constant speed
+  var cv = document.getElementById('streaks');
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, lines = [];
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn(t){
+    var side = Math.random() < 0.5 ? -1 : 1;
+    return {
+      side: side,
+      y: H * (0.08 + Math.random() * 0.84),
+      x: Math.random() * W * 0.18,          // distance from centre
+      len: 60 + Math.random() * 260,
+      thick: Math.random() < 0.15 ? 3 : (Math.random() < 0.5 ? 1.5 : 1),
+      speed: 140 + Math.random() * 260,      // px per second, constant
+      born: t, life: 1.6 + Math.random() * 2.4
+    };
+  }
+  function frame(now){
+    var t = now / 1000;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#060606';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    var target = Math.round(Math.min(90, W / 14));
+    while (lines.length < target) lines.push(spawn(t - Math.random() * 3));
+    for (var i = 0; i < lines.length; i++){
+      var L = lines[i];
+      var age = t - L.born;
+      if (age > L.life){ lines[i] = spawn(t); continue; }
+      var a = Math.sin(Math.PI * age / L.life);           // fades in from black, out to black
+      var dist = L.x + age * L.speed;
+      var cx = W / 2 + L.side * dist;
+      var x0 = cx - L.side * L.len;
+      var g = ctx.createLinearGradient(x0, 0, cx, 0);
+      g.addColorStop(0, 'rgba(255,42,42,0)');
+      g.addColorStop(0.85, 'rgba(255,42,42,' + (0.75 * a).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,190,180,' + (0.9 * a).toFixed(3) + ')');
+      ctx.fillStyle = g;
+      ctx.fillRect(Math.min(x0, cx), L.y, Math.abs(cx - x0), L.thick);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener('resize', size);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
