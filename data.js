@@ -14,6 +14,20 @@ window.SITE = {
     founderInstagram: "riverdhan"
   },
 
+  // "From the booth": short muted loops (about 10 s, under ~3 MB each) in media/booth.
+  booth: {
+    caption: "VJ River for Bravy ft. @ardim3dixx at @pestipalin.",
+    source: "https://www.instagram.com/p/DbPo1ZJGfo4/",
+    clips: [
+      { video: "media/booth/booth-1.mp4", poster: "media/booth/booth-1.jpg" },
+      { video: "media/booth/booth-2.mp4", poster: "media/booth/booth-2.jpg" },
+      { video: "media/booth/booth-3.mp4", poster: "media/booth/booth-3.jpg" },
+      { video: "media/booth/booth-4.mp4", poster: "media/booth/booth-4.jpg" },
+      { video: "media/booth/booth-5.mp4", poster: "media/booth/booth-5.jpg" },
+      { video: "media/booth/booth-6.mp4", poster: "media/booth/booth-6.jpg" }
+    ]
+  },
+
   // Music release tours. lineup = the artists credited on the release.
   // Same clip options as the work cards below (youtube / video / poster).
   tours: [
