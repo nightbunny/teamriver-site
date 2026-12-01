@@ -352,7 +352,10 @@ footer a{color:var(--ink)}
       });
       media.appendChild(b);
     } else if (w.photos && w.photos.length){
-      media.appendChild(el('img', {src: w.photos[0], alt: label + ' — live visuals by TEAM RIVER', loading: 'lazy'}));
+      var cover = el('img', {src: w.photos[0], alt: label + ' — live visuals by TEAM RIVER', loading: 'lazy'});
+      // tall photos: crop toward the stage, not the sky (override per card with focus: "center 40%")
+      cover.style.objectPosition = w.focus || 'center 72%';
+      media.appendChild(cover);
       var gt = el('div', {'class': 'ig-tag'});
       gt.innerHTML = '<b>&#9660;</b> ' + w.photos.length + ' photos';
       media.appendChild(gt);

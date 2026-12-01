@@ -42,6 +42,9 @@ window.SITE = {
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
+    { artist: "Bravy x The Side Brothers", role: "Visuals",      type: "B2B festival set", venue: "Mellow File Festival · Batam",
+      photos: ["media/bravy-sidebrothers-mellowfile-1.jpg", "media/bravy-sidebrothers-mellowfile-2.jpg", "media/bravy-sidebrothers-mellowfile-3.jpg", "media/bravy-sidebrothers-mellowfile-4.jpg"],
+      credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/DdOEPUOmXNn/" },
     { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Pestapora · Day 2",
       photos: ["media/bravy-pestapora-1.jpg", "media/bravy-pestapora-2.jpg", "media/bravy-pestapora-3.jpg", "media/bravy-pestapora-4.jpg", "media/bravy-pestapora-5.jpg"],
       credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/Dd3QEdtGeR3/" },
