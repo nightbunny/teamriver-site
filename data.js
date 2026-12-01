@@ -26,7 +26,8 @@ window.SITE = {
     "Bravy x Keebo",
     "Bravy x DNA",
     "Bravy x JayJax",
-    "Bravy x Mister Aloy"
+    "Bravy x Mister Aloy",
+    "Bravy x Ibot"
   ],
 
   // Music release tours. lineup = the artists credited on the release.
@@ -57,6 +58,12 @@ window.SITE = {
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
+    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Pestapora · Day 2",
+      photos: ["media/bravy-pestapora-1.jpg", "media/bravy-pestapora-2.jpg", "media/bravy-pestapora-3.jpg", "media/bravy-pestapora-4.jpg", "media/bravy-pestapora-5.jpg"],
+      credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/Dd3QEdtGeR3/" },
+    { artist: "Bravy x Ibot",       role: "Visuals",           type: "B2B festival set", venue: "Pestapora · Day 3",
+      photos: ["media/bravy-ibot-pestapora-1.jpg", "media/bravy-ibot-pestapora-2.jpg", "media/bravy-ibot-pestapora-3.jpg", "media/bravy-ibot-pestapora-4.jpg", "media/bravy-ibot-pestapora-5.jpg", "media/bravy-ibot-pestapora-6.jpg"],
+      credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/Dd3QEdtGeR3/" },
     { artist: "Keebo",              role: "Visuals",           type: "Headline DJ set",  venue: "PATS X", youtube: "LW_xiwqR-fg", video: "", poster: "" },
     { artist: "HBRP",               role: "Visuals",           type: "VAMOS! Tour",      venue: "Atlas Super Club", youtube: "EzYvBoM3qTc", video: "", poster: "" },
     { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         venue: "Scream or Dance", youtube: "fWUeKjOZoXU", video: "", poster: "" },
