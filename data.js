@@ -16,7 +16,7 @@ window.SITE = {
 
   // "From the booth": short muted loops (about 10 s, under ~3 MB each) in media/booth.
   booth: {
-    caption: "VJ River for Bravy ft. @ardim3dixx at @pestipalin.",
+    caption: "VJ River for Bravy ft. @ardim3dixx at Pestipalin, Bandung.",
     source: "https://www.instagram.com/p/DbPo1ZJGfo4/",
     clips: [
       { video: "media/booth/booth-1.mp4", poster: "media/booth/booth-1.jpg" },
