@@ -33,13 +33,6 @@ window.SITE = {
   // Same clip options as the work cards below (youtube / video / poster).
   tours: [
     {
-      name: "OLÉ OLÉ Tour",
-      host: "Adnan Veron & friends",
-      lineup: ["Keebo", "Adnan Veron", "Erga", "Liquid Silva"],
-      release: "Single · 2026",
-      youtube: "", video: "", poster: ""
-    },
-    {
       name: "VAMOS! Tour",
       host: "Whisnu Santika & friends",
       lineup: ["Whisnu Santika", "HBRP", "Keebo", "MC Spyder"],
@@ -58,21 +51,18 @@ window.SITE = {
   // Portfolio cards. For each show:
   //   youtube: the video ID from a YouTube link (youtube.com/watch?v=THIS_PART), or
   //   instagram: the full link of an Instagram post or reel (opens in a pop-up), or
+  //   photos:  a list of images in /media (opens a photo gallery); credit + source = photo credit and original post link, or
   //   video:   a short compressed .mp4 in /media (e.g. "media/bravy.mp4"), or
   //   leave both empty to show a "clip coming soon" card.
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
-    { artist: "Bravy",              role: "Visuals",           type: "Headline DJ set",  youtube: "", video: "", poster: "" },
     { artist: "Keebo",              role: "Visuals",           type: "Headline DJ set",  venue: "PATS X", youtube: "LW_xiwqR-fg", video: "", poster: "" },
-    { artist: "Whisnu Santika",     role: "Visuals",           type: "Headline DJ set",  youtube: "", video: "", poster: "" },
     { artist: "HBRP",               role: "Visuals",           type: "VAMOS! Tour",      venue: "Atlas Super Club", youtube: "EzYvBoM3qTc", video: "", poster: "" },
-    { artist: "Bravy x ROB$TEE",    role: "Custom visual pack", type: "B2B show",        youtube: "", video: "", poster: "" },
-    { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
-    { artist: "Bravy x Keebo",      role: "Visuals",           type: "B2B show",         youtube: "", video: "", poster: "" },
     { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         venue: "Scream or Dance", youtube: "fWUeKjOZoXU", video: "", poster: "" },
-    { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B show",         instagram: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/?img_index=5", youtube: "", video: "", poster: "" },
-    { artist: "Bravy x Mister Aloy", role: "Visuals",          type: "B2B show",         youtube: "", video: "", poster: "" }
+    { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B tour",         venue: "Black Owl · PIK, Gading Serpong, Medan, Surabaya",
+      photos: ["media/bravy-jayjax-1.jpg", "media/bravy-jayjax-2.jpg", "media/bravy-jayjax-3.jpg", "media/bravy-jayjax-4.jpg", "media/bravy-jayjax-5.jpg", "media/bravy-jayjax-6.jpg"],
+      credit: "Photos: Black Owl", source: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/" }
   ],
 
   packages: [

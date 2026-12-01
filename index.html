@@ -85,7 +85,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 @keyframes sweep{0%{transform:scaleX(0);opacity:0}15%{opacity:.8}60%{transform:scaleX(1);opacity:.5}100%{transform:scaleX(1);opacity:0}}
 .ig-tag{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;pointer-events:none}
 .ig-tag b{color:var(--red);font-weight:400}
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:20px}
 .lightbox[hidden]{display:none}
 .lightbox .lb-box{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(460px,100%)}
 .lightbox .lb-frame{width:100%;height:min(80vh,620px);max-height:80vh;background:#fff;border-radius:12px;overflow:hidden}
@@ -93,6 +93,13 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .lightbox .lb-hint[hidden]{display:none}
 .lightbox iframe{width:100%;height:100%;border:0;display:block}
 .lightbox .lb-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0d0d0d;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.lightbox.gallery .lb-box{width:min(1280px,100%)}
+.lightbox.gallery .lb-frame{height:auto;max-height:none;background:#000;position:relative;border-radius:10px}
+.lightbox.gallery .lb-frame img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(6,6,6,.75);color:var(--ink);font-size:22px;cursor:pointer}
+.lb-nav.prev{left:12px}.lb-nav.next{right:12px}
+.lb-nav:hover{background:var(--red);color:#060606}
+.lb-count{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--smoke)}
 .lightbox .lb-link{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .lightbox .lb-link a{color:var(--smoke)}
 .card-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px}
@@ -295,8 +302,10 @@ footer a{color:var(--ink)}
   var lbox = document.getElementById('lightbox'), lbFrame = lbox.querySelector('.lb-frame'), lbLink = lbox.querySelector('.lb-link a'), lbHint = lbox.querySelector('.lb-hint'), lbReturn = null;
   function openInstagram(ig, from){
     var q = ig.slide ? '?img_index=' + ig.slide : '';
+    lbox.classList.remove('gallery');
     lbFrame.innerHTML = '';
     lbFrame.style.height = '';
+    lbHint.className = 'lb-hint'; lbox.querySelector('.lb-link').hidden = false; lbLink.textContent = 'Open on Instagram \u2197';
     lbHint.hidden = !(ig.slide && ig.slide !== '1');
     lbHint.textContent = 'Swipe to photo ' + ig.slide + ' for our visuals \u2192';
     lbFrame.appendChild(el('iframe', {src: 'https://www.instagram.com/' + ig.kind + '/' + ig.code + '/embed/' + q, title: 'Instagram post', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: '', loading: 'eager'}));
@@ -304,9 +313,36 @@ footer a{color:var(--ink)}
     lbReturn = from; lbox.hidden = false; document.body.style.overflow = 'hidden';
     lbox.querySelector('.lb-close').focus();
   }
+  var gal = null;
+  function showPhoto(i){
+    var n = gal.photos.length; gal.i = (i + n) % n;
+    gal.img.src = gal.photos[gal.i];
+    gal.img.alt = gal.label + ' — photo ' + (gal.i + 1) + ' of ' + n;
+    lbHint.textContent = (gal.i + 1) + ' / ' + n;
+  }
+  function openGallery(w, label, from){
+    lbox.classList.add('gallery');
+    lbFrame.innerHTML = ''; lbFrame.style.height = '';
+    gal = {photos: w.photos, label: label, i: 0, img: el('img', {alt: ''})};
+    var prev = el('button', {'class': 'lb-nav prev', type: 'button', 'aria-label': 'Previous photo'}); prev.innerHTML = '&#8592;';
+    var next = el('button', {'class': 'lb-nav next', type: 'button', 'aria-label': 'Next photo'}); next.innerHTML = '&#8594;';
+    prev.addEventListener('click', function(){ showPhoto(gal.i - 1); });
+    next.addEventListener('click', function(){ showPhoto(gal.i + 1); });
+    lbFrame.appendChild(gal.img); lbFrame.appendChild(prev); lbFrame.appendChild(next);
+    var sx = null;
+    lbFrame.ontouchstart = function(e){ sx = e.touches[0].clientX; };
+    lbFrame.ontouchend = function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) showPhoto(gal.i + (dx < 0 ? 1 : -1)); sx = null; };
+    lbHint.hidden = false; lbHint.className = 'lb-hint lb-count';
+    showPhoto(0);
+    var credit = lbox.querySelector('.lb-link');
+    if (w.source){ lbLink.href = w.source; lbLink.textContent = (w.credit ? w.credit + ' · ' : '') + 'Original post \u2197'; credit.hidden = false; }
+    else credit.hidden = true;
+    lbReturn = from; lbox.hidden = false; document.body.style.overflow = 'hidden';
+    lbox.querySelector('.lb-close').focus();
+  }
   function closeLightbox(){
     if (lbox.hidden) return;
-    lbox.hidden = true; lbFrame.innerHTML = ''; document.body.style.overflow = '';
+    lbox.hidden = true; lbFrame.innerHTML = ''; gal = null; document.body.style.overflow = '';
     if (lbReturn) lbReturn.focus();
   }
   // Instagram's embed reports its height; shrink the pop-up to fit the post
@@ -317,14 +353,23 @@ footer a{color:var(--ink)}
   });
   lbox.querySelector('.lb-close').addEventListener('click', closeLightbox);
   lbox.addEventListener('click', function(e){ if (e.target === lbox) closeLightbox(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeLightbox();
+    if (!lbox.hidden && lbox.classList.contains('gallery') && gal){ if (e.key === 'ArrowLeft') showPhoto(gal.i - 1); if (e.key === 'ArrowRight') showPhoto(gal.i + 1); }
+  });
 
   // shared clip block for work and tour cards
   function buildMedia(w, label){
     var media = el('div', {'class': 'media'});
     if (w.youtube){
       if (w.poster) media.appendChild(el('img', {src: w.poster, alt: '', loading: 'lazy'}));
-      else media.appendChild(el('img', {src: 'https://i.ytimg.com/vi/' + w.youtube + '/hqdefault.jpg', alt: '', loading: 'lazy'}));
+      else {
+        var yi = el('img', {src: 'https://i.ytimg.com/vi/' + w.youtube + '/maxresdefault.jpg', alt: '', loading: 'lazy'});
+        // maxres isn't made for every video: YouTube then returns a 120px placeholder, so fall back
+        yi.addEventListener('load', function(){ if (yi.naturalWidth < 200 && yi.src.indexOf('maxres') > -1) yi.src = 'https://i.ytimg.com/vi/' + w.youtube + '/hqdefault.jpg'; });
+        yi.addEventListener('error', function(){ yi.src = 'https://i.ytimg.com/vi/' + w.youtube + '/hqdefault.jpg'; });
+        media.appendChild(yi);
+      }
       var b = el('button', {'class': 'play', type: 'button', 'aria-label': 'Play ' + label + ' clip'});
       b.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#060606"/></svg></span>';
       b.addEventListener('click', function(){
@@ -332,6 +377,15 @@ footer a{color:var(--ink)}
         media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: label + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
       });
       media.appendChild(b);
+    } else if (w.photos && w.photos.length){
+      media.appendChild(el('img', {src: w.photos[0], alt: label + ' — live visuals by TEAM RIVER', loading: 'lazy'}));
+      var gt = el('div', {'class': 'ig-tag'});
+      gt.innerHTML = '<b>&#9660;</b> ' + w.photos.length + ' photos';
+      media.appendChild(gt);
+      var bg = el('button', {'class': 'play', type: 'button', 'aria-label': 'View ' + label + ' photos'});
+      bg.innerHTML = '<span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#060606"/><rect x="12" y="1" width="9" height="9" fill="#060606"/><rect x="1" y="12" width="9" height="9" fill="#060606"/><rect x="12" y="12" width="9" height="9" fill="#060606"/></svg></span>';
+      bg.addEventListener('click', function(){ openGallery(w, label, bg); });
+      media.appendChild(bg);
     } else if (w.instagram){
       var ig = parseInstagram(w.instagram);
       if (w.poster) media.appendChild(el('img', {src: w.poster, alt: '', loading: 'lazy'}));
@@ -374,7 +428,7 @@ footer a{color:var(--ink)}
   // work
   var wg = document.getElementById('work-grid');
   // cards with a clip first, then "coming soon" cards (original order kept within each group)
-  var hasClip = function(w){ return !!(w.youtube || w.instagram || w.video); };
+  var hasClip = function(w){ return !!(w.youtube || w.instagram || w.video || (w.photos && w.photos.length)); };
   var work = (S.work || []).filter(hasClip).concat((S.work || []).filter(function(w){ return !hasClip(w); }));
   work.forEach(function(w){
     wg.appendChild(el('article', {'class': 'card'}, [
