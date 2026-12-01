@@ -42,6 +42,12 @@ window.SITE = {
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
+    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Scream or Dance · Day 1", focus: "center 45%",
+      photos: ["media/bravy-screamordance-day1-1.jpg", "media/bravy-screamordance-day1-2.jpg", "media/bravy-screamordance-day1-3.jpg", "media/bravy-screamordance-day1-4.jpg", "media/bravy-screamordance-day1-5.jpg", "media/bravy-screamordance-day1-6.jpg"],
+      credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/DfR7cs0mURX/" },
+    { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B festival set", venue: "Scream or Dance · Day 2", youtube: "fWUeKjOZoXU", video: "", poster: "",
+      photos: ["media/bravy-dna-screamordance-day2-1.jpg", "media/bravy-dna-screamordance-day2-2.jpg", "media/bravy-dna-screamordance-day2-3.jpg", "media/bravy-dna-screamordance-day2-4.jpg", "media/bravy-dna-screamordance-day2-5.jpg"],
+      credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/DfR7cs0mURX/" },
     { artist: "Bravy x The Side Brothers", role: "Visuals",      type: "B2B festival set", venue: "Mellow File Festival · Batam",
       photos: ["media/bravy-sidebrothers-mellowfile-1.jpg", "media/bravy-sidebrothers-mellowfile-2.jpg", "media/bravy-sidebrothers-mellowfile-3.jpg", "media/bravy-sidebrothers-mellowfile-4.jpg"],
       credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/DdOEPUOmXNn/" },
@@ -53,7 +59,6 @@ window.SITE = {
       credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/Dd3QEdtGeR3/" },
     { artist: "Keebo",              role: "Visuals",           type: "Headline DJ set",  venue: "PATS X", youtube: "LW_xiwqR-fg", video: "", poster: "" },
     { artist: "HBRP",               role: "Visuals",           type: "VAMOS! Tour",      venue: "Atlas Super Club", youtube: "EzYvBoM3qTc", video: "", poster: "" },
-    { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B show",         venue: "Scream or Dance", youtube: "fWUeKjOZoXU", video: "", poster: "" },
     { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B tour",         venue: "Black Owl · PIK, Gading Serpong, Medan, Surabaya",
       photos: ["media/bravy-jayjax-1.jpg", "media/bravy-jayjax-2.jpg", "media/bravy-jayjax-3.jpg", "media/bravy-jayjax-4.jpg", "media/bravy-jayjax-5.jpg", "media/bravy-jayjax-6.jpg"],
       credit: "Photos: Black Owl", source: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/" }

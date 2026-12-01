@@ -75,6 +75,9 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
   repeating-linear-gradient(to bottom, rgba(255,42,42,.0) 0 9px, rgba(255,42,42,.09) 9px 12px), #050505}
 .soon::before{content:"";position:absolute;left:0;right:0;top:46%;height:3px;background:var(--red);opacity:.75;animation:sweep 6s linear infinite;transform-origin:left}
 @keyframes sweep{0%{transform:scaleX(0);opacity:0}15%{opacity:.8}60%{transform:scaleX(1);opacity:.5}100%{transform:scaleX(1);opacity:0}}
+.more-photos{align-self:flex-start;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.more-photos b{color:var(--red);font-weight:400}
+.more-photos:hover{border-color:var(--red)}
 .ig-tag{position:absolute;left:14px;bottom:12px;background:rgba(6,6,6,.78);padding:6px 11px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;pointer-events:none}
 .ig-tag b{color:var(--red);font-weight:400}
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -332,6 +335,15 @@ footer a{color:var(--ink)}
     if (!lbox.hidden && lbox.classList.contains('gallery') && gal){ if (e.key === 'ArrowLeft') showPhoto(gal.i - 1); if (e.key === 'ArrowRight') showPhoto(gal.i + 1); }
   });
 
+  // a card with a video can also carry a photo set: shown as a button under the text
+  function extraPhotos(w, label){
+    if (!(w.youtube || w.video) || !(w.photos && w.photos.length)) return null;
+    var b = el('button', {'class': 'more-photos', type: 'button'});
+    b.innerHTML = '<b>&#9660;</b> ' + w.photos.length + ' photos';
+    b.addEventListener('click', function(){ openGallery(w, label, b); });
+    return b;
+  }
+
   // shared clip block for work and tour cards
   function buildMedia(w, label){
     var media = el('div', {'class': 'media'});
@@ -412,7 +424,8 @@ footer a{color:var(--ink)}
       buildMedia(w, w.artist),
       el('div', {'class': 'card-body'}, [
         el('h3', {text: w.artist}),
-        el('p', {text: [w.type, w.venue, w.role].filter(Boolean).join(' · ')})
+        el('p', {text: [w.type, w.venue, w.role].filter(Boolean).join(' · ')}),
+        extraPhotos(w, w.artist)
       ])
     ]));
   });
