@@ -14,7 +14,7 @@ window.SITE = {
     founderInstagram: "riverdhan"
   },
 
-  // "From the booth": short muted loops (about 10 s, under ~3 MB each) in media/booth.
+  // "From FOH" section: short muted loops (about 10 s, under ~3 MB each) in media/booth.
   // One entry per show; "artist" is shown on each clip, the caption + link under the grid.
   booth: [
     {

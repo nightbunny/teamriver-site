@@ -174,7 +174,7 @@ footer a{color:var(--ink)}
     <a class="logo logo-nav" href="#top"><img src="logo.svg?v=20261202open" alt="TEAM RIVER home" width="150" height="16"></a>
     <ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#booth">Booth</a></li>
+      <li><a href="#foh">FOH</a></li>
       <li><a href="#content">Content</a></li>
       <li><a href="#tours">Tours</a></li>
       <li><a href="#services">Services</a></li>
@@ -201,16 +201,16 @@ footer a{color:var(--ink)}
     <div class="wrap">
       <div class="label">Portfolio</div>
       <h2>On the wall</h2>
-      <p class="lead">Moments from shows we've run, filmed from the booth and the floor.</p>
+      <p class="lead">Moments from shows we've run, filmed from FOH and the floor.</p>
       <div class="grid work-grid" id="work-grid"></div>
     </div>
   </section>
 
-  <section id="booth">
+  <section id="foh">
     <div class="wrap">
       <div class="label">Live</div>
-      <h2>From the booth</h2>
-      <p class="lead">Straight from our front-of-house position: every cue played live, on the beat.</p>
+      <h2>From FOH</h2>
+      <p class="lead">Straight from front of house (FOH), where we run the show: every cue played live, on the beat.</p>
       <div class="booth-grid" id="booth-grid"></div>
       <p class="booth-note" id="booth-note"></p>
     </div>
@@ -438,15 +438,15 @@ footer a{color:var(--ink)}
     return media;
   }
 
-  // from the booth: short muted loops from several shows, played only while on screen
+  // from FOH: short muted loops from several shows, played only while on screen
   var bg = document.getElementById('booth-grid');
   var shows = (S.booth || []).filter(function(b){ return b.clips && b.clips.length; });
-  if (!shows.length) document.getElementById('booth').hidden = true;
+  if (!shows.length) document.getElementById('foh').hidden = true;
   else {
     var clips = [];
     shows.forEach(function(b){
       b.clips.forEach(function(c){
-        var v = el('video', {src: c.video, poster: c.poster || '', muted: '', loop: '', playsinline: '', preload: 'none', 'aria-label': 'Live VJ footage from the booth, ' + b.caption});
+        var v = el('video', {src: c.video, poster: c.poster || '', muted: '', loop: '', playsinline: '', preload: 'none', 'aria-label': 'Live VJ footage from FOH, ' + b.caption});
         v.muted = true;
         var tag = el('div', {'class': 'ig-tag'}); tag.innerHTML = '<b>&#9660;</b> ' + (b.artist || 'Live');
         bg.appendChild(el('div', {'class': 'booth-clip'}, [v, tag]));
