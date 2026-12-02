@@ -84,6 +84,9 @@ window.SITE = {
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
+    { artist: "Bravy x ROB$TEE",    role: "Visuals",           type: "B2B DJ set",       venue: "", focus: "center 50%",
+      photos: ["media/bravy-robstee-1.jpg", "media/bravy-robstee-2.jpg", "media/bravy-robstee-3.jpg", "media/bravy-robstee-4.jpg", "media/bravy-robstee-5.jpg", "media/bravy-robstee-6.jpg", "media/bravy-robstee-7.jpg", "media/bravy-robstee-8.jpg", "media/bravy-robstee-9.jpg", "media/bravy-robstee-10.jpg"],
+      credit: "Photos: @_gawski" },
     { artist: "Bravy",              role: "Visuals",           type: "Club set",         venue: "Orca · Bandung", focus: "center 50%",
       photos: ["media/bravy-orca-bandung-1.jpg", "media/bravy-orca-bandung-2.jpg", "media/bravy-orca-bandung-3.jpg", "media/bravy-orca-bandung-4.jpg", "media/bravy-orca-bandung-5.jpg", "media/bravy-orca-bandung-6.jpg", "media/bravy-orca-bandung-7.jpg", "media/bravy-orca-bandung-8.jpg", "media/bravy-orca-bandung-9.jpg", "media/bravy-orca-bandung-10.jpg"],
       credit: "Photos: @orcabdg__", source: "https://www.tiktok.com/@orcabdg__/photo/7712864013197233426" },
@@ -114,8 +117,8 @@ window.SITE = {
     { artist: "Keebo",              role: "Visuals",           type: "Headline DJ set",  venue: "PATS X", youtube: "LW_xiwqR-fg", video: "", poster: "" },
     { artist: "HBRP",               role: "Visuals",           type: "VAMOS! Tour",      venue: "Atlas Super Club", youtube: "EzYvBoM3qTc", video: "", poster: "" },
     { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B tour",         venue: "Black Owl · PIK, Gading Serpong, Medan, Surabaya",
-      photos: ["media/bravy-jayjax-1.jpg", "media/bravy-jayjax-2.jpg", "media/bravy-jayjax-3.jpg", "media/bravy-jayjax-4.jpg", "media/bravy-jayjax-5.jpg", "media/bravy-jayjax-6.jpg"],
-      credit: "Photos: Black Owl", source: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/" }
+      photos: ["media/bravy-jayjax-blackowl-1.jpg", "media/bravy-jayjax-blackowl-2.jpg", "media/bravy-jayjax-blackowl-3.jpg", "media/bravy-jayjax-blackowl-4.jpg", "media/bravy-jayjax-blackowl-5.jpg", "media/bravy-jayjax-blackowl-6.jpg", "media/bravy-jayjax-blackowl-7.jpg", "media/bravy-jayjax-blackowl-8.jpg", "media/bravy-jayjax-blackowl-9.jpg", "media/bravy-jayjax-blackowl-10.jpg", "media/bravy-jayjax-blackowl-11.jpg", "media/bravy-jayjax-blackowl-12.jpg", "media/bravy-jayjax-1.jpg", "media/bravy-jayjax-2.jpg", "media/bravy-jayjax-3.jpg", "media/bravy-jayjax-4.jpg", "media/bravy-jayjax-5.jpg", "media/bravy-jayjax-6.jpg"],
+      credit: "Photos: @m.reynaldo__ · Black Owl", source: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/" }
   ],
 
   packages: [
