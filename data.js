@@ -69,7 +69,9 @@ window.SITE = {
       host: "Bravy & friends",
       lineup: ["Keebo", "Bravy", "Mister Aloy"],
       release: "Single · 2025 · Package Records",
-      youtube: "3TZ5zNYTIhU", video: "", poster: ""
+      youtube: "3TZ5zNYTIhU", video: "", poster: "",
+      photos: ["media/wltp-tour-1.jpg", "media/wltp-tour-2.jpg", "media/wltp-tour-3.jpg", "media/wltp-tour-4.jpg", "media/wltp-tour-5.jpg", "media/wltp-tour-6.jpg", "media/wltp-tour-7.jpg", "media/wltp-tour-8.jpg", "media/wltp-tour-9.jpg", "media/wltp-tour-10.jpg", "media/wltp-tour-11.jpg", "media/wltp-tour-12.jpg"],
+      credit: "", source: ""
     }
   ],
 
@@ -82,9 +84,18 @@ window.SITE = {
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
-    { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B festival set", venue: "Manado", focus: "center 50%",
-      photos: ["media/keebo-eastblake-manado-1.jpg", "media/keebo-eastblake-manado-2.jpg", "media/keebo-eastblake-manado-3.jpg", "media/keebo-eastblake-manado-4.jpg"],
-      credit: "Photos via @keebo.mr", source: "https://www.instagram.com/p/DfwhW7yoypn/" },
+    { artist: "Bravy",              role: "Visuals",           type: "Club set",         venue: "Orca · Bandung", focus: "center 50%",
+      photos: ["media/bravy-orca-bandung-1.jpg", "media/bravy-orca-bandung-2.jpg", "media/bravy-orca-bandung-3.jpg", "media/bravy-orca-bandung-4.jpg", "media/bravy-orca-bandung-5.jpg", "media/bravy-orca-bandung-6.jpg", "media/bravy-orca-bandung-7.jpg", "media/bravy-orca-bandung-8.jpg", "media/bravy-orca-bandung-9.jpg", "media/bravy-orca-bandung-10.jpg"],
+      credit: "Photos: @orcabdg__", source: "https://www.tiktok.com/@orcabdg__/photo/7712864013197233426" },
+    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Pesta Rakyat Manado", focus: "center 50%",
+      photos: ["media/bravy-pestarakyat-manado-1.jpg", "media/bravy-pestarakyat-manado-2.jpg", "media/bravy-pestarakyat-manado-3.jpg", "media/bravy-pestarakyat-manado-4.jpg", "media/bravy-pestarakyat-manado-5.jpg", "media/bravy-pestarakyat-manado-6.jpg", "media/bravy-pestarakyat-manado-7.jpg", "media/bravy-pestarakyat-manado-8.jpg", "media/bravy-pestarakyat-manado-9.jpg", "media/bravy-pestarakyat-manado-10.jpg"],
+      credit: "Photos: @_gawski" },
+    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Nawasena Fest · Muara Bungo, Jambi", focus: "center 50%",
+      photos: ["media/bravy-nawasena-1.jpg", "media/bravy-nawasena-2.jpg", "media/bravy-nawasena-3.jpg", "media/bravy-nawasena-4.jpg", "media/bravy-nawasena-5.jpg", "media/bravy-nawasena-6.jpg", "media/bravy-nawasena-7.jpg", "media/bravy-nawasena-8.jpg", "media/bravy-nawasena-9.jpg", "media/bravy-nawasena-10.jpg"],
+      credit: "Photos: @_gawski" },
+    { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B festival set", venue: "Pesta Rakyat Manado", focus: "center 50%",
+      photos: ["media/keebo-eastblake-pestarakyat-1.jpg", "media/keebo-eastblake-pestarakyat-2.jpg", "media/keebo-eastblake-pestarakyat-3.jpg", "media/keebo-eastblake-pestarakyat-4.jpg", "media/keebo-eastblake-pestarakyat-5.jpg", "media/keebo-eastblake-pestarakyat-6.jpg", "media/keebo-eastblake-pestarakyat-7.jpg", "media/keebo-eastblake-pestarakyat-8.jpg", "media/keebo-eastblake-pestarakyat-9.jpg", "media/keebo-eastblake-pestarakyat-10.jpg", "media/keebo-eastblake-manado-1.jpg", "media/keebo-eastblake-manado-2.jpg", "media/keebo-eastblake-manado-3.jpg", "media/keebo-eastblake-manado-4.jpg"],
+      credit: "Photos: @_gawski · via @keebo.mr", source: "https://www.instagram.com/p/DfwhW7yoypn/" },
     { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Scream or Dance · Day 1", focus: "center 45%",
       photos: ["media/bravy-screamordance-day1-1.jpg", "media/bravy-screamordance-day1-2.jpg", "media/bravy-screamordance-day1-3.jpg", "media/bravy-screamordance-day1-4.jpg", "media/bravy-screamordance-day1-5.jpg", "media/bravy-screamordance-day1-6.jpg"],
       credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/DfR7cs0mURX/" },

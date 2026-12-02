@@ -354,6 +354,7 @@ footer a{color:var(--ink)}
     showPhoto(0);
     var credit = lbox.querySelector('.lb-link');
     if (w.source){ lbLink.href = w.source; lbLink.textContent = (w.credit ? w.credit + ' · ' : '') + 'Original post \u2197'; credit.hidden = false; }
+    else if (w.credit){ lbLink.removeAttribute('href'); lbLink.textContent = w.credit; credit.hidden = false; }
     else credit.hidden = true;
     lbReturn = from; lbox.hidden = false; document.body.style.overflow = 'hidden';
     lbox.querySelector('.lb-close').focus();
