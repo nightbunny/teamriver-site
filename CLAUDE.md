@@ -6,7 +6,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 - `index.html` — layout, styles and rendering script. Change only for design or structure changes.
 - `data.js` — ALL content: contact details, portfolio cards, release tours, packages. Routine updates happen here.
 - `media/` — compressed images and short clips. Keep each file under ~20 MB; full-length show videos go on YouTube and are referenced by ID in `data.js`.
-- `favicon.svg` — white drop marker on black (the red triangle is only used inside the wordmark).
+- `favicon.svg`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png` — black drop marker on white, used for the browser tab and link previews (the red triangle is only used inside the wordmark).
 
 ## Brand rules
 - Black background (#060606), Signal Red (#FF2A2A logo + UI, hover #FF5A5A) as the only accent, white text, smoke grey (#9A9A9A).
