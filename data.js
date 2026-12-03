@@ -66,8 +66,8 @@ window.SITE = {
     },
     {
       name: "We Like To Party Tour",
-      host: "Bravy & friends",
-      lineup: ["Keebo", "Bravy", "Mister Aloy"],
+      host: "The We Like To Party crew",
+      lineup: ["Keebo", "Bravy", "Mister Aloy", "JayJax"],
       release: "Single · 2025 · Package Records",
       youtube: "3TZ5zNYTIhU", video: "", poster: "",
       photos: ["media/wltp-tour-1.jpg", "media/wltp-tour-2.jpg", "media/wltp-tour-3.jpg", "media/wltp-tour-4.jpg", "media/wltp-tour-5.jpg", "media/wltp-tour-6.jpg", "media/wltp-tour-7.jpg", "media/wltp-tour-8.jpg", "media/wltp-tour-9.jpg", "media/wltp-tour-10.jpg", "media/wltp-tour-11.jpg", "media/wltp-tour-12.jpg"],
