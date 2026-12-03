@@ -11,7 +11,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 ## Brand rules
 - Black background (#060606), Signal Red (#FF2A2A logo + UI, hover #FF5A5A) as the only accent, white text, smoke grey (#9A9A9A).
 - Fonts: Unbounded 800 (display), Space Grotesk (body), JetBrains Mono (labels).
-- Logo: "TEAM RI▼ER" — the V is a red (#FF2A2A) downward triangle (drop marker), only ever inside the wordmark; text is plain white (#F2F2F2) with a sharp horizontal cut through the middle, always left open so the background shows through (logo.svg). Tagline: "The crew behind the drop."
+- Logo: "TEAM RI▼ER" — the V is a red (#FF2A2A) downward triangle (drop marker), only ever inside the wordmark; text is plain white (#F2F2F2) with a sharp horizontal cut through the middle, always left open so the background shows through (logo.svg). Tagline: "Indonesia-based specialized Visual Operators Team."
 - Artist names are portfolio credits: factual wording ("Visuals for X"), never "partner" or "official".
 
 ## Updating
