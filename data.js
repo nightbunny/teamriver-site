@@ -84,6 +84,9 @@ window.SITE = {
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
+    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Cowboy Festival", focus: "center 50%",
+      photos: ["media/bravy-cowboyfest-1.jpg", "media/bravy-cowboyfest-2.jpg", "media/bravy-cowboyfest-3.jpg", "media/bravy-cowboyfest-4.jpg", "media/bravy-cowboyfest-5.jpg", "media/bravy-cowboyfest-6.jpg", "media/bravy-cowboyfest-7.jpg", "media/bravy-cowboyfest-8.jpg", "media/bravy-cowboyfest-9.jpg", "media/bravy-cowboyfest-10.jpg", "media/bravy-cowboyfest-11.jpg", "media/bravy-cowboyfest-12.jpg"],
+      credit: "Photos: @_gawski" },
     { artist: "Bravy x ROB$TEE",    role: "Visuals",           type: "B2B DJ set",       venue: "", focus: "center 50%",
       photos: ["media/bravy-robstee-1.jpg", "media/bravy-robstee-2.jpg", "media/bravy-robstee-3.jpg", "media/bravy-robstee-4.jpg", "media/bravy-robstee-5.jpg", "media/bravy-robstee-6.jpg", "media/bravy-robstee-7.jpg", "media/bravy-robstee-8.jpg", "media/bravy-robstee-9.jpg", "media/bravy-robstee-10.jpg"],
       credit: "Photos: @_gawski" },
