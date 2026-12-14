@@ -8,8 +8,8 @@ window.SITE = {
   contact: {
     // WhatsApp number in international format, digits only, e.g. "6281234567890".
     // Leave empty to send bookings to Instagram DM instead.
-    whatsapp: "",
-    email: "teamriver.id@gmail.com",
+    whatsapp: "6281224375464",
+    email: "",
     instagram: "teamriver.id",
     founderInstagram: "riverdhan"
   },
