@@ -15,6 +15,7 @@ window.SITE = {
   },
 
   // "From FOH" section: short muted loops (about 10 s, under ~3 MB each) in media/booth.
+  // The speaker button on each clip opens "source" (the original Instagram post) in a pop-up, with sound.
   // One entry per show; "artist" is shown on each clip, the caption + link under the grid.
   booth: [
     {

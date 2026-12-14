@@ -95,6 +95,9 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .booth-clip{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .booth-clip video{width:100%;height:100%;object-fit:cover;display:block}
 .booth-clip .ig-tag{left:10px;bottom:10px}
+.booth-clip .snd{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(6,6,6,.78);border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
+.booth-clip .snd:hover{border-color:var(--red)}
+.booth-clip .snd svg{width:18px;height:18px}
 .booth-note{margin:18px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--smoke)}
 .booth-note a{color:var(--smoke)}
 .content-tabs{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
@@ -374,6 +377,8 @@ footer a{color:var(--ink)}
   function closeLightbox(){
     if (lbox.hidden) return;
     lbox.hidden = true; lbFrame.innerHTML = ''; gal = null; document.body.style.overflow = '';
+    // FOH loops paused for the pop-up: restart the ones still on screen
+    document.querySelectorAll('.booth-clip video').forEach(function(v){ var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } });
     if (lbReturn) lbReturn.focus();
   }
   // Instagram's embed reports its height; shrink the pop-up to fit the post
@@ -457,12 +462,21 @@ footer a{color:var(--ink)}
   if (!shows.length) document.getElementById('foh').hidden = true;
   else {
     var clips = [];
+    // sound: the grid loops stay muted; the speaker button opens the original Instagram post (with its audio) in the pop-up
+    var SND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
     shows.forEach(function(b){
       b.clips.forEach(function(c){
         var v = el('video', {src: c.video, poster: c.poster || '', muted: '', loop: '', playsinline: '', preload: 'none', 'aria-label': 'Live VJ footage from FOH, ' + b.caption});
         v.muted = true;
         var tag = el('div', {'class': 'ig-tag'}); tag.innerHTML = '<b>&#9660;</b> ' + (b.artist || 'Live');
-        bg.appendChild(el('div', {'class': 'booth-clip'}, [v, tag]));
+        var kids = [v, tag];
+        if (b.source){
+          var sb = el('button', {'class': 'snd', type: 'button', 'aria-label': 'Watch ' + (b.artist || 'this show') + ' with sound on Instagram', title: 'Watch with sound'});
+          sb.innerHTML = SND_ICON;
+          sb.addEventListener('click', function(){ clips.forEach(function(x){ x.pause(); }); openInstagram(parseInstagram(b.source), sb); });
+          kids.push(sb);
+        }
+        bg.appendChild(el('div', {'class': 'booth-clip'}, kids));
         clips.push(v);
       });
     });
