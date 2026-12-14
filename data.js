@@ -102,7 +102,7 @@ window.SITE = {
     { artist: "Keebo x East Blake", role: "Visuals",           type: "B2B festival set", venue: "Pesta Rakyat Manado", focus: "center 50%",
       photos: ["media/keebo-eastblake-pestarakyat-1.jpg", "media/keebo-eastblake-pestarakyat-2.jpg", "media/keebo-eastblake-pestarakyat-3.jpg", "media/keebo-eastblake-pestarakyat-4.jpg", "media/keebo-eastblake-pestarakyat-5.jpg", "media/keebo-eastblake-pestarakyat-6.jpg", "media/keebo-eastblake-pestarakyat-7.jpg", "media/keebo-eastblake-pestarakyat-8.jpg", "media/keebo-eastblake-pestarakyat-9.jpg", "media/keebo-eastblake-pestarakyat-10.jpg", "media/keebo-eastblake-manado-1.jpg", "media/keebo-eastblake-manado-2.jpg", "media/keebo-eastblake-manado-3.jpg", "media/keebo-eastblake-manado-4.jpg"],
       credit: "Photos: @_gawski · via @keebo.mr", source: "https://www.instagram.com/p/DfwhW7yoypn/" },
-    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Scream or Dance · Day 1", focus: "center 45%",
+    { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Scream or Dance · Day 1", youtube: "Ri7lP00GIlQ", video: "", poster: "", focus: "center 45%",
       photos: ["media/bravy-screamordance-day1-1.jpg", "media/bravy-screamordance-day1-2.jpg", "media/bravy-screamordance-day1-3.jpg", "media/bravy-screamordance-day1-4.jpg", "media/bravy-screamordance-day1-5.jpg", "media/bravy-screamordance-day1-6.jpg"],
       credit: "Photos via @bravyson.vconk", source: "https://www.instagram.com/p/DfR7cs0mURX/" },
     { artist: "Bravy x DNA",        role: "Visuals",           type: "B2B festival set", venue: "Scream or Dance · Day 2", youtube: "fWUeKjOZoXU", video: "", poster: "",
