@@ -74,7 +74,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .hero-sub{color:var(--smoke);max-width:560px;margin:4px 0 0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:4px}
 #work{padding-top:clamp(24px,3vw,40px);border-top:0}
-#work .work-grid{margin-top:28px}
+#work .work-grid,#sets .work-grid{margin-top:28px}
 
 
 /* work */
@@ -191,6 +191,7 @@ footer a{color:var(--ink)}
     <a class="logo logo-nav" href="#top"><img src="logo.svg?v=20261202open" alt="TEAM RIVER home" width="150" height="16"></a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#sets">Live sets</a></li>
       <li><a href="#foh">FOH</a></li>
       <li><a href="#content">Content</a></li>
       <li><a href="#tours">Tours</a></li>
@@ -218,6 +219,15 @@ footer a{color:var(--ink)}
       <div class="label">Portfolio</div>
       <h2>On the wall</h2>
       <div class="grid work-grid" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="sets">
+    <div class="wrap">
+      <div class="label">Live sets</div>
+      <h2>Full sets</h2>
+      <p class="lead">Full live-set recordings, start to finish, with our visuals on the LED.</p>
+      <div class="grid work-grid" id="sets-grid"></div>
     </div>
   </section>
 
@@ -394,15 +404,6 @@ footer a{color:var(--ink)}
     if (!lbox.hidden && lbox.classList.contains('gallery') && gal){ if (e.key === 'ArrowLeft') showPhoto(gal.i - 1); if (e.key === 'ArrowRight') showPhoto(gal.i + 1); }
   });
 
-  // a card with a video can also carry a photo set: shown as a button under the text
-  function extraPhotos(w, label){
-    if (!(w.youtube || w.video) || !(w.photos && w.photos.length)) return null;
-    var b = el('button', {'class': 'more-photos', type: 'button'});
-    b.innerHTML = '<b>&#9660;</b> ' + w.photos.length + ' photos';
-    b.addEventListener('click', function(){ openGallery(w, label, b); });
-    return b;
-  }
-
   // shared clip block for work and tour cards
   function buildMedia(w, label){
     var media = el('div', {'class': 'media'});
@@ -530,19 +531,37 @@ footer a{color:var(--ink)}
   function syncNav(){ [].forEach.call(document.querySelectorAll('nav a[href^="#"]'), function(a){ var t = document.querySelector(a.getAttribute('href')); var li = a.closest('li'); if (t && li) li.hidden = !!t.hidden; }); }
   setTimeout(syncNav, 0);
 
+  // full recordings (YouTube) live in their own "Live sets" section; work and tour cards keep their photos
+  function photosOnly(w){
+    if (!(w.photos && w.photos.length)) return w;
+    var c = {}; for (var k in w) if (k !== 'youtube' && k !== 'video') c[k] = w[k];
+    return c;
+  }
+
+  // live sets: every work or tour entry with a YouTube recording
+  var sg = document.getElementById('sets-grid');
+  var sets = (S.work || []).filter(function(w){ return w.youtube; }).map(function(w){ return {title: w.artist, meta: [w.type, w.venue].filter(Boolean).join(' · '), youtube: w.youtube}; })
+    .concat((S.tours || []).filter(function(t){ return t.youtube; }).map(function(t){ return {title: t.name, meta: (t.lineup || []).join(' · '), youtube: t.youtube}; }));
+  sets.forEach(function(x){
+    sg.appendChild(el('article', {'class': 'card'}, [
+      buildMedia({youtube: x.youtube}, x.title),
+      el('div', {'class': 'card-body'}, [el('h3', {text: x.title}), el('p', {text: x.meta})])
+    ]));
+  });
+  if (!sets.length) document.getElementById('sets').hidden = true;
+
   // tours
   var tg = document.getElementById('tour-grid');
   (S.tours || []).forEach(function(t){
     var lineup = el('div', {'class': 'lineup'});
     (t.lineup || []).forEach(function(a){ lineup.appendChild(el('span', {text: a})); });
     tg.appendChild(el('article', {'class': 'card tour'}, [
-      buildMedia(t, t.name),
+      buildMedia(photosOnly(t), t.name),
       el('div', {'class': 'card-body'}, [
         el('div', {'class': 'host', text: t.host}),
         el('h3', {text: t.name}),
         el('p', {text: t.release}),
-        lineup,
-        extraPhotos(t, t.name)
+        lineup
       ])
     ]));
   });
@@ -552,14 +571,14 @@ footer a{color:var(--ink)}
   var wg = document.getElementById('work-grid');
   // cards with a clip first, then "coming soon" cards (original order kept within each group)
   var hasClip = function(w){ return !!(w.youtube || w.instagram || w.video || (w.photos && w.photos.length)); };
-  var work = (S.work || []).filter(hasClip).concat((S.work || []).filter(function(w){ return !hasClip(w); }));
+  var work = (S.work || []).filter(function(w){ return !(w.youtube && !(w.photos && w.photos.length)); }).map(photosOnly);
+  work = work.filter(hasClip).concat(work.filter(function(w){ return !hasClip(w); }));
   work.forEach(function(w){
     wg.appendChild(el('article', {'class': 'card'}, [
       buildMedia(w, w.artist),
       el('div', {'class': 'card-body'}, [
         el('h3', {text: w.artist}),
-        el('p', {text: [w.type, w.venue, w.role].filter(Boolean).join(' · ')}),
-        extraPhotos(w, w.artist)
+        el('p', {text: [w.type, w.venue, w.role].filter(Boolean).join(' · ')})
       ])
     ]));
   });
