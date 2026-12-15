@@ -159,24 +159,6 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .lineup{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .lineup span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink)}
 
-/* why */
-.why-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.why{border-top:2px solid var(--red);padding-top:22px}
-.why .num{font-family:var(--mono);font-size:13px;color:var(--red);letter-spacing:.2em}
-.why h3{font-family:var(--display);font-weight:800;font-size:22px;margin:10px 0 10px}
-.why p{margin:0;color:var(--smoke)}
-
-/* packages */
-.pack-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.pack{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
-.pack h3{margin:0;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.03em}
-.pack .for{color:var(--ink);margin:0}
-.pack .crew{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:4px 0 6px}
-.pack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--smoke);font-size:15px}
-.pack li{padding-left:18px;position:relative}
-.pack li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--red)}
-.pack-note{margin-top:28px;color:var(--smoke)}
-
 /* book */
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
 @media (max-width:900px){.book{grid-template-columns:1fr}}
@@ -213,7 +195,6 @@ footer a{color:var(--ink)}
       <li><a href="#foh">FOH</a></li>
       <li><a href="#content">Content</a></li>
       <li><a href="#tours">Tours</a></li>
-      <li><a href="#services">Services</a></li>
     </ul>
     <a class="btn btn-red" href="#book">Book us</a>
   </div>
@@ -278,27 +259,6 @@ footer a{color:var(--ink)}
       <p class="lead">Show visuals for single-release tours, at every stop and for every artist on the line-up.</p>
       <div class="grid tour-grid" id="tour-grid"></div>
       <p class="swipe-hint" data-for="tour-grid"><b>&#9660;</b> Swipe for more &rarr;</p>
-    </div>
-  </section>
-
-  <section id="why">
-    <div class="wrap">
-      <div class="label">Why TEAM RIVER</div>
-      <h2>One crew. The whole show.</h2>
-      <div class="grid why-grid">
-        <div class="why"><div class="num">01</div><h3>Artist-trusted</h3><p>Regular visuals for some of Indonesia's biggest EDM names, from headline sets to b2b shows.</p></div>
-        <div class="why"><div class="num">02</div><h3>The right visuals</h3><p>Premium visual packs mixed with our own creations, plus custom visuals made for the client or artist. Played with our own Resolume tools and timecode-synced to the DJ's CDJs or Serato.</p></div>
-        <div class="why"><div class="num">03</div><h3>Fully equipped</h3><p>VJs, lighting and presentation operators with their own gear, one contact and one invoice.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="label">Services</div>
-      <h2>Pick a package</h2>
-      <div class="grid pack-grid" id="pack-grid"></div>
-      <p class="pack-note">Add-ons: custom visuals for your artist or brand, intros and logo loops, sponsor stingers, LED previz, equipment, and a recap reel within 72 hours. Ask for our rate card.</p>
     </div>
   </section>
 
@@ -612,16 +572,6 @@ footer a{color:var(--ink)}
         el('h3', {text: w.artist}),
         el('p', {text: [w.type, w.venue, w.role].filter(Boolean).join(' · ')})
       ])
-    ]));
-  });
-
-  // packages
-  var pg = document.getElementById('pack-grid');
-  (S.packages || []).forEach(function(p){
-    var ul = el('ul');
-    (p.items || []).forEach(function(i){ ul.appendChild(el('li', {text: i})); });
-    pg.appendChild(el('article', {'class': 'pack'}, [
-      el('h3', {text: p.name}), el('p', {'class': 'for', text: p.for}), el('p', {'class': 'crew', text: p.crew}), ul
     ]));
   });
 

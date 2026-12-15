@@ -124,32 +124,5 @@ window.SITE = {
     { artist: "Bravy x JayJax",     role: "Visuals",           type: "B2B tour",         venue: "Black Owl · PIK, Gading Serpong, Medan, Surabaya",
       photos: ["media/bravy-jayjax-blackowl-1.jpg", "media/bravy-jayjax-blackowl-2.jpg", "media/bravy-jayjax-blackowl-3.jpg", "media/bravy-jayjax-blackowl-4.jpg", "media/bravy-jayjax-blackowl-5.jpg", "media/bravy-jayjax-blackowl-6.jpg", "media/bravy-jayjax-blackowl-7.jpg", "media/bravy-jayjax-blackowl-8.jpg", "media/bravy-jayjax-blackowl-9.jpg", "media/bravy-jayjax-blackowl-10.jpg", "media/bravy-jayjax-blackowl-11.jpg", "media/bravy-jayjax-blackowl-12.jpg", "media/bravy-jayjax-1.jpg", "media/bravy-jayjax-2.jpg", "media/bravy-jayjax-3.jpg", "media/bravy-jayjax-4.jpg", "media/bravy-jayjax-5.jpg", "media/bravy-jayjax-6.jpg"],
       credit: "Photos: @m.reynaldo__ · Black Owl", source: "https://www.instagram.com/jayjaxdj/p/DfFNPp2AfjA/" }
-  ],
-
-  packages: [
-    {
-      name: "CLUB",
-      for: "Club nights, single DJ",
-      crew: "1 VJ",
-      items: ["Own media server and controller", "Premium and original loop library", "Artist logo intro"]
-    },
-    {
-      name: "ARTIST SHOW",
-      for: "Headline DJ sets, b2b, tours",
-      crew: "VJ + lighting operator",
-      items: ["Custom visuals and logo intro for the artist", "Timecode-synced cues from CDJs or Serato", "Show file prepared before the date"]
-    },
-    {
-      name: "STAGE",
-      for: "Festivals, concerts, multi-artist stages",
-      crew: "2–3 VJs + lighting team",
-      items: ["LED previz before the show", "Visuals prepared per artist", "Rehearsal day and stage comms"]
-    },
-    {
-      name: "CORPORATE",
-      for: "Ceremonies, conferences, government events",
-      crew: "VJ + presentation operators",
-      items: ["Playback and presentation operation", "Opening video and branded content", "Run-down support"]
-    }
   ]
 };
