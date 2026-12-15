@@ -6,9 +6,10 @@
 
 window.SITE = {
   contact: {
-    // WhatsApp number in international format, digits only, e.g. "6281234567890".
+    // Booking form → WhatsApp. The number is never shown on the page: it is stored encoded
+    // (base64 of the digits reversed) and only decoded when someone sends the form.
     // Leave empty to send bookings to Instagram DM instead.
-    whatsapp: "6281224375464",
+    whatsappEnc: "NDY0NTczNDIyMTgyNg==",
     email: "",
     instagram: "teamriver.id",
     founderInstagram: "riverdhan"

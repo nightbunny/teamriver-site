@@ -352,7 +352,9 @@ footer a{color:var(--ink)}
     (kids || []).forEach(function(c){ if (c) n.appendChild(c); });
     return n;
   }
-  var waLink = C.whatsapp ? 'https://wa.me/' + C.whatsapp.replace(/\D/g, '') : '';
+  // WhatsApp number stays out of the page and out of plain text; it is built only when the form is sent
+  var hasWa = !!C.whatsappEnc;
+  function waLink(){ try { return 'https://wa.me/' + atob(C.whatsappEnc).split('').reverse().join('').replace(/\D/g, ''); } catch(e){ return ''; } }
   var igLink = 'https://instagram.com/' + (C.instagram || 'teamriver.id');
 
   // Instagram posts: paste the full post link in data.js; it opens in a pop-up over the page
@@ -631,7 +633,6 @@ footer a{color:var(--ink)}
     var x = el('a', {href: href, target: '_blank', rel: 'noopener'}, [el('span', {text: a}), el('span', {text: b})]);
     cl.appendChild(x);
   }
-  if (waLink){ var wd = C.whatsapp.replace(/\D/g, ''); line(waLink, 'WhatsApp', wd.indexOf('62') === 0 ? '+62 ' + wd.slice(2, 5) + '-' + wd.slice(5, 9) + '-' + wd.slice(9) : '+' + wd); }
   if (C.email) { var m = el('a', {href: 'mailto:' + C.email}, [el('span', {text: 'Email'}), el('span', {text: C.email})]); cl.appendChild(m); }
   line(igLink, 'Instagram', '@' + (C.instagram || 'teamriver.id'));
   if (C.founderInstagram) line('https://instagram.com/' + C.founderInstagram, 'Founder · Creative Director', '@' + C.founderInstagram);
@@ -648,7 +649,7 @@ footer a{color:var(--ink)}
   var sendBtn = document.getElementById('send-btn');
   // booking goes by email first, then WhatsApp, then Instagram DM
   if (C.email){ sendBtn.textContent = 'Send by email'; note.innerHTML = ''; note.appendChild(document.createTextNode('Opens your email app with the brief filled in. Or write to us directly at ')); note.appendChild(el('a', {href: 'mailto:' + C.email, text: C.email})); note.appendChild(document.createTextNode('.')); }
-  else if (!waLink){ sendBtn.textContent = 'Copy brief & open Instagram'; note.textContent = 'Copies your brief, then opens our Instagram so you can paste it in a DM.'; }
+  else if (!hasWa){ sendBtn.textContent = 'Copy brief & open Instagram'; note.textContent = 'Copies your brief, then opens our Instagram so you can paste it in a DM.'; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var f = new FormData(form);
@@ -665,7 +666,7 @@ footer a{color:var(--ink)}
       window.location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg.replace('Halo TEAM RIVER! Booking inquiry:\n', 'Hi TEAM RIVER,\n\n') + '\n');
       return;
     }
-    if (waLink){ window.open(waLink + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); return; }
+    if (hasWa){ window.open(waLink() + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); return; }
     var done = function(){ note.textContent = 'Brief copied. Paste it in our Instagram DM.'; window.open(igLink, '_blank', 'noopener'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, done); else done();
   });

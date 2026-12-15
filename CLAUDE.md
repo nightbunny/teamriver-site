@@ -9,7 +9,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 - `favicon.svg`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png` — black drop marker on white, used for the browser tab and link previews (the red triangle is only used inside the wordmark).
 
 ## Contact
-- Bookings go to WhatsApp (`contact.whatsapp` in data.js, River's number, which he asked to put on the site in Dec 2026); email is no longer shown.
+- Bookings go through the form to WhatsApp. River's number must never appear on the page or in plain text in the repo (spam/gambling scrapers): it is stored encoded as `contact.whatsappEnc` in data.js and decoded only when the form is sent. No email shown.
 
 ## Brand rules
 - Black background (#060606), Signal Red (#FF2A2A logo + UI, hover #FF5A5A) as the only accent, white text, smoke grey (#9A9A9A).
