@@ -11,6 +11,10 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 ## Contact
 - Bookings go through the form to WhatsApp. River's number must never appear on the page or in plain text in the repo (spam/gambling scrapers): it is stored encoded as `contact.whatsappEnc` in data.js and decoded only when the form is sent. No email shown.
 
+## Visual packs
+- `packs` in data.js: preview-only showcase; the Order button opens WhatsApp with the pack name. River handles payment and delivery by hand.
+- Only packs Claude made from scratch (no third-party or non-commercial assets, no Visuals Market remakes, no artist logos). Previews: 8 s, 960x540, TEAM RIVER watermark centred, in `media/packs/`.
+
 ## Brand rules
 - Black background (#060606), Signal Red (#FF2A2A logo + UI, hover #FF5A5A) as the only accent, white text, smoke grey (#9A9A9A).
 - Fonts: Unbounded 800 (display), Space Grotesk (body), JetBrains Mono (labels).
