@@ -4,16 +4,12 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 
 ## Files
 - `index.html` — layout, styles and rendering script. Change only for design or structure changes.
-- `data.js` — ALL content: contact details, portfolio cards, release tours, packages. Routine updates happen here.
+- `data.js` — ALL content: contact details, portfolio cards, live sets, release tours. Routine updates happen here.
 - `media/` — compressed images and short clips. `media/sm/` holds 1080 px phone copies of every photo: run `python3 tools/make-small.py` after adding photos (the site falls back to the full photo if a copy is missing). Keep each file under ~20 MB; full-length show videos go on YouTube and are referenced by ID in `data.js`.
 - `favicon.svg`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png` — black drop marker on white, used for the browser tab and link previews (the red triangle is only used inside the wordmark).
 
 ## Contact
 - Bookings go through the form to WhatsApp. River's number must never appear on the page or in plain text in the repo (spam/gambling scrapers): it is stored encoded as `contact.whatsappEnc` in data.js and decoded only when the form is sent. No email shown.
-
-## Visual packs
-- `packs` in data.js: preview-only showcase; the Order button opens WhatsApp with the pack name. River handles payment and delivery by hand.
-- Only packs Claude made from scratch (no third-party or non-commercial assets, no Visuals Market remakes, no artist logos). Previews: 8 s, 960x540, TEAM RIVER watermark centred, in `media/packs/`.
 
 ## Brand rules
 - Black background (#060606), Signal Red (#FF2A2A logo + UI, hover #FF5A5A) as the only accent, white text, smoke grey (#9A9A9A).

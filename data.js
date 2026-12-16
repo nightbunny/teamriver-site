@@ -85,23 +85,6 @@ window.SITE = {
   //   leave both empty to show a "clip coming soon" card.
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
-  // "Visual packs" showcase: preview only. The Order button opens WhatsApp (number stays encoded, see contact)
-  // with the pack name filled in; payment and file delivery are handled by River by hand.
-  // Only packs made from scratch (no third-party or non-commercial assets, no remakes, no artist logos).
-  // price: optional text, e.g. "Rp 350.000"; leave empty to show "Ask for price".
-  packs: [
-    { name: "Speed Lines", clips: 5, bpm: 130, desc: "Red streaks racing outward: float, slow float, build, drop and halftime.", price: "", video: "media/packs/pack-speed-lines.mp4", poster: "media/packs/pack-speed-lines.jpg" },
-    { name: "Liquid Chrome", clips: 9, bpm: 130, desc: "Glossy red liquid metal in three angles, each with float, build and drop.", price: "", video: "media/packs/pack-liquid-chrome.mp4", poster: "media/packs/pack-liquid-chrome.jpg" },
-    { name: "Magma", clips: 4, bpm: 130, desc: "Red lava cracks: float, build, drop and halftime.", price: "", video: "media/packs/pack-magma.mp4", poster: "media/packs/pack-magma.jpg" },
-    { name: "Laser Fans", clips: 3, bpm: 130, desc: "Red laser-beam fans for float, build and drop.", price: "", video: "media/packs/pack-laser-fans.mp4", poster: "media/packs/pack-laser-fans.jpg" },
-    { name: "Strobe Barcode", clips: 3, bpm: 130, desc: "Red strobe bars and barcode cuts for float, build and drop.", price: "", video: "media/packs/pack-strobe-barcode.mp4", poster: "media/packs/pack-strobe-barcode.jpg" },
-    { name: "Glitter Silk", clips: 3, bpm: 130, desc: "Red glitter-particle silk sheets for float, build and drop.", price: "", video: "media/packs/pack-glitter-silk.mp4", poster: "media/packs/pack-glitter-silk.jpg" },
-    { name: "Ancient Symbols", clips: 4, bpm: 130, desc: "Letters and ancient symbols in red: float, build, drop and halftime.", price: "", video: "media/packs/pack-ancient-symbols.mp4", poster: "media/packs/pack-ancient-symbols.jpg" },
-    { name: "Geometry Builds", clips: 3, bpm: 130, desc: "White-on-black symmetrical geometry for build-ups.", price: "", video: "media/packs/pack-geometry-builds.mp4", poster: "media/packs/pack-geometry-builds.jpg" },
-    { name: "Caution Laser", clips: 2, bpm: 0, desc: "Warning screens for laser moments, stencil and terminal styles.", price: "", video: "media/packs/pack-caution-laser.mp4", poster: "media/packs/pack-caution-laser.jpg" },
-    { name: "Acid Pink Breaks", clips: 27, bpm: 143, desc: "Pink, lime and chrome looks for breakbeat sets.", price: "", video: "media/packs/pack-acid-pink-breaks.mp4", poster: "media/packs/pack-acid-pink-breaks.jpg" }
-  ],
-
   work: [
     { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Cowboy Festival · Jakarta", focus: "center 50%",
       photos: ["media/bravy-cowboyfest-1.jpg", "media/bravy-cowboyfest-2.jpg", "media/bravy-cowboyfest-3.jpg", "media/bravy-cowboyfest-4.jpg", "media/bravy-cowboyfest-5.jpg", "media/bravy-cowboyfest-6.jpg", "media/bravy-cowboyfest-7.jpg", "media/bravy-cowboyfest-8.jpg", "media/bravy-cowboyfest-9.jpg", "media/bravy-cowboyfest-10.jpg", "media/bravy-cowboyfest-11.jpg", "media/bravy-cowboyfest-12.jpg"],
