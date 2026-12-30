@@ -19,6 +19,6 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 - Artist names are portfolio credits: factual wording ("Visuals for X"), never "partner" or "official".
 
 ## Updating
-1. Edit `data.js` (or add files to `media/`, then run `python3 tools/make-small.py`).
+1. Edit `data.js` (or add files to `media/`, then run `python3 tools/make-small.py`). Then set today's date in `data.js?v=YYYYMMDD` at the bottom of `index.html`, so browsers don't keep the old copy.
 2. Commit with a short message, e.g. "Add Bravy clip".
 3. Push to `main`; GitHub Pages redeploys in about a minute.
