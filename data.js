@@ -81,11 +81,33 @@ window.SITE = {
   //   youtube: the video ID from a YouTube link (youtube.com/watch?v=THIS_PART), or
   //   instagram: the full link of an Instagram post or reel (opens in a pop-up), or
   //   photos:  a list of images in /media (opens a photo gallery); credit + source = photo credit and original post link, or
+  //   videos:  a list of clips (opens a video gallery, whole frame, full length): name, info, video, poster, thumb;
+  //            w/h only if the clip isn't 2304 x 704. cover = 16:9 card image. Keep each clip under ~20 MB, or
   //   video:   a short compressed .mp4 in /media (e.g. "media/bravy.mp4"), or
   //   leave both empty to show a "clip coming soon" card.
   //   venue:   optional venue/event name shown under the artist.
   //   poster:  optional still image in /media.
   work: [
+    { artist: "Hakordia 2026",      role: "LED content",       type: "Government event", venue: "Palu, Central Sulawesi",
+      cover: "media/hakordia-2026/cover.jpg",
+      videos: [
+        { name: "Opening film", info: "LED chase bumper + 3D logo reveal", video: "media/hakordia-2026/opening-film.mp4", poster: "media/hakordia-2026/opening-film.jpg", thumb: "media/hakordia-2026/opening-film-sm.jpg" },
+        { name: "Animated key visual", info: "4608 × 1408 px wall", video: "media/hakordia-2026/key-visual.mp4", poster: "media/hakordia-2026/key-visual.jpg", thumb: "media/hakordia-2026/key-visual-sm.jpg" },
+        { name: "Animated key visual", info: "3072 × 1408 px wall", video: "media/hakordia-2026/key-visual-3072.mp4", poster: "media/hakordia-2026/key-visual-3072.jpg", thumb: "media/hakordia-2026/key-visual-3072-sm.jpg", w: 1536 },
+        { name: "Governor’s address", info: "Stage screen", video: "media/hakordia-2026/governor-address.mp4", poster: "media/hakordia-2026/governor-address.jpg", thumb: "media/hakordia-2026/governor-address-sm.jpg" },
+        { name: "Governor and vice governor", info: "Stage screen", video: "media/hakordia-2026/governor-vice-governor.mp4", poster: "media/hakordia-2026/governor-vice-governor.jpg", thumb: "media/hakordia-2026/governor-vice-governor-sm.jpg" },
+        { name: "Anti-corruption declaration", info: "Stage screen", video: "media/hakordia-2026/declaration.mp4", poster: "media/hakordia-2026/declaration.jpg", thumb: "media/hakordia-2026/declaration-sm.jpg" },
+        { name: "Ali Akbar", info: "Stand-up comedy backdrop", video: "media/hakordia-2026/ali-akbar.mp4", poster: "media/hakordia-2026/ali-akbar.jpg", thumb: "media/hakordia-2026/ali-akbar-sm.jpg" },
+        { name: "Ali Akbar entrance", info: "Chevron reveal", video: "media/hakordia-2026/ali-akbar-reveal.mp4", poster: "media/hakordia-2026/ali-akbar-reveal.jpg", thumb: "media/hakordia-2026/ali-akbar-reveal-sm.jpg" },
+        { name: "Sulawesi Tengah", info: "Province logo reveal", video: "media/hakordia-2026/province-sulawesi-tengah.mp4", poster: "media/hakordia-2026/province-sulawesi-tengah.jpg", thumb: "media/hakordia-2026/province-sulawesi-tengah-sm.jpg" },
+        { name: "Sulawesi Utara", info: "Province logo reveal", video: "media/hakordia-2026/province-sulawesi-utara.mp4", poster: "media/hakordia-2026/province-sulawesi-utara.jpg", thumb: "media/hakordia-2026/province-sulawesi-utara-sm.jpg" },
+        { name: "Sulawesi Selatan", info: "Province logo reveal", video: "media/hakordia-2026/province-sulawesi-selatan.mp4", poster: "media/hakordia-2026/province-sulawesi-selatan.jpg", thumb: "media/hakordia-2026/province-sulawesi-selatan-sm.jpg" },
+        { name: "Sulawesi Tenggara", info: "Province logo reveal", video: "media/hakordia-2026/province-sulawesi-tenggara.mp4", poster: "media/hakordia-2026/province-sulawesi-tenggara.jpg", thumb: "media/hakordia-2026/province-sulawesi-tenggara-sm.jpg" },
+        { name: "Sulawesi Barat", info: "Province logo reveal", video: "media/hakordia-2026/province-sulawesi-barat.mp4", poster: "media/hakordia-2026/province-sulawesi-barat.jpg", thumb: "media/hakordia-2026/province-sulawesi-barat-sm.jpg" },
+        { name: "Gorontalo", info: "Province logo reveal", video: "media/hakordia-2026/province-gorontalo.mp4", poster: "media/hakordia-2026/province-gorontalo.jpg", thumb: "media/hakordia-2026/province-gorontalo-sm.jpg" },
+        { name: "Kalimantan Timur", info: "Province logo reveal", video: "media/hakordia-2026/province-kalimantan-timur.mp4", poster: "media/hakordia-2026/province-kalimantan-timur.jpg", thumb: "media/hakordia-2026/province-kalimantan-timur-sm.jpg" },
+        { name: "Kalimantan Utara", info: "Province logo reveal", video: "media/hakordia-2026/province-kalimantan-utara.mp4", poster: "media/hakordia-2026/province-kalimantan-utara.jpg", thumb: "media/hakordia-2026/province-kalimantan-utara-sm.jpg" }
+      ] },
     { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Cowboy Festival · Jakarta", focus: "center 50%",
       photos: ["media/bravy-cowboyfest-1.jpg", "media/bravy-cowboyfest-2.jpg", "media/bravy-cowboyfest-3.jpg", "media/bravy-cowboyfest-4.jpg", "media/bravy-cowboyfest-5.jpg", "media/bravy-cowboyfest-6.jpg", "media/bravy-cowboyfest-7.jpg", "media/bravy-cowboyfest-8.jpg", "media/bravy-cowboyfest-9.jpg", "media/bravy-cowboyfest-10.jpg", "media/bravy-cowboyfest-11.jpg", "media/bravy-cowboyfest-12.jpg"],
       credit: "Photos: @_gawski" },

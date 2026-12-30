@@ -6,6 +6,7 @@ Static one-page site for TEAM RIVER (VJ & lighting crew, Indonesia), hosted on G
 - `index.html` — layout, styles and rendering script. Change only for design or structure changes.
 - `data.js` — ALL content: contact details, portfolio cards, live sets, release tours. Routine updates happen here.
 - `media/` — compressed images and short clips. `media/sm/` holds 1080 px phone copies of every photo: run `python3 tools/make-small.py` after adding photos (the site falls back to the full photo if a copy is missing). Keep each file under ~20 MB; full-length show videos go on YouTube and are referenced by ID in `data.js`.
+- Video galleries: a work card with `videos: [...]` opens full-length clips, whole LED frame, never cropped (see "Hakordia 2026"). Clips live in `media/<event>/` as muted H.264, 704 px high, with a `.jpg` poster and `-sm.jpg` thumbnail each.
 - `favicon.svg`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png` — black drop marker on white, used for the browser tab and link previews (the red triangle is only used inside the wordmark).
 
 ## Contact
