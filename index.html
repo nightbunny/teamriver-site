@@ -420,7 +420,7 @@ footer a{color:var(--ink)}
       name.textContent = c.name; meta.textContent = [(gal.i + 1) + ' / ' + n, c.info].filter(Boolean).join(' \u00b7 ');
       [].forEach.call(strip.children, function(b, j){ if (j === gal.i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       var t = strip.children[gal.i]; strip.scrollTo({left: t.offsetLeft - strip.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth'});
-      if (!still) play();
+      play(); // the visitor pressed play, so this runs even with reduced motion on
     }
     gal = {i: 0, show: show};
     v.addEventListener('click', function(){ if (v.controls) return; if (v.paused) play(); else v.pause(); });
