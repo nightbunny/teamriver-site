@@ -86,6 +86,8 @@ window.SITE = {
   //   video:   a short compressed .mp4 in /media (e.g. "media/bravy.mp4"), or
   //   leave both empty to show a "clip coming soon" card.
   //   venue:   optional venue/event name shown under the artist.
+  //   start:   optional start time in seconds for a YouTube set (from a ...&t=522s link).
+  //   note:    optional short line under a live set.
   //   poster:  optional still image in /media.
   work: [
     { artist: "Hakordia 2026",      role: "LED content",       type: "Government event", venue: "Palu, Central Sulawesi",
@@ -108,6 +110,8 @@ window.SITE = {
         { name: "Kalimantan Timur", info: "Province logo reveal", video: "media/hakordia-2026/province-kalimantan-timur.mp4", poster: "media/hakordia-2026/province-kalimantan-timur.jpg", thumb: "media/hakordia-2026/province-kalimantan-timur-sm.jpg" },
         { name: "Kalimantan Utara", info: "Province logo reveal", video: "media/hakordia-2026/province-kalimantan-utara.mp4", poster: "media/hakordia-2026/province-kalimantan-utara.jpg", thumb: "media/hakordia-2026/province-kalimantan-utara-sm.jpg" }
       ] },
+    { artist: "Bravy",              role: "Visuals",           type: "Club set",         venue: "80 Proof Ultra", youtube: "QB8pumlp8_o", start: 522, video: "", poster: "",
+      note: "Full set, with many custom visuals we made for Bravy" },
     { artist: "Bravy",              role: "Visuals",           type: "Festival set",     venue: "Cowboy Festival · Jakarta", focus: "center 50%",
       photos: ["media/bravy-cowboyfest-1.jpg", "media/bravy-cowboyfest-2.jpg", "media/bravy-cowboyfest-3.jpg", "media/bravy-cowboyfest-4.jpg", "media/bravy-cowboyfest-5.jpg", "media/bravy-cowboyfest-6.jpg", "media/bravy-cowboyfest-7.jpg", "media/bravy-cowboyfest-8.jpg", "media/bravy-cowboyfest-9.jpg", "media/bravy-cowboyfest-10.jpg", "media/bravy-cowboyfest-11.jpg", "media/bravy-cowboyfest-12.jpg"],
       credit: "Photos: @_gawski" },

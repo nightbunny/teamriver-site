@@ -161,6 +161,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .card-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px}
 .card-body h3{margin:0;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em}
 .card-body p{margin:0;color:var(--smoke);font-size:15px}
+.card-body p.set-note{margin-top:6px;color:#F2F2F2;font-size:14px}
 .tour-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .swipe-hint{display:none;margin:14px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke)}
 .swipe-hint b{color:var(--red);font-weight:400}
@@ -319,7 +320,7 @@ footer a{color:var(--ink)}
     <div class="lb-link"><a target="_blank" rel="noopener">Open on Instagram &#8599;</a></div>
   </div>
 </div>
-<script src="data.js?v=20261230"></script>
+<script src="data.js?v=20270101"></script>
 <script>
 (function(){
   var S = window.SITE || {};
@@ -478,7 +479,7 @@ footer a{color:var(--ink)}
       b.innerHTML = '<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0L20 11L0 22Z" fill="#FFFFFF"/></svg></span>';
       b.addEventListener('click', function(){
         media.innerHTML = '';
-        media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0', title: label + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
+        media.appendChild(el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + w.youtube + '?autoplay=1&rel=0' + (w.start ? '&start=' + w.start : ''), title: label + ' — TEAM RIVER', allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: ''}));
       });
       media.appendChild(b);
     } else if (w.videos && w.videos.length){
@@ -608,12 +609,12 @@ footer a{color:var(--ink)}
 
   // live sets: every work or tour entry with a YouTube recording
   var sg = document.getElementById('sets-grid');
-  var sets = (S.work || []).filter(function(w){ return w.youtube; }).map(function(w){ return {title: w.artist, meta: [w.type, w.venue].filter(Boolean).join(' · '), youtube: w.youtube}; })
+  var sets = (S.work || []).filter(function(w){ return w.youtube; }).map(function(w){ return {title: w.artist, meta: [w.type, w.venue].filter(Boolean).join(' · '), note: w.note, youtube: w.youtube, start: w.start}; })
     .concat((S.tours || []).filter(function(t){ return t.youtube; }).map(function(t){ return {title: t.name, meta: (t.lineup || []).join(' · '), youtube: t.youtube}; }));
   sets.forEach(function(x){
     sg.appendChild(el('article', {'class': 'card'}, [
-      buildMedia({youtube: x.youtube}, x.title),
-      el('div', {'class': 'card-body'}, [el('h3', {text: x.title}), el('p', {text: x.meta})])
+      buildMedia({youtube: x.youtube, start: x.start}, x.title),
+      el('div', {'class': 'card-body'}, [el('h3', {text: x.title}), el('p', {text: x.meta})].concat(x.note ? [el('p', {'class': 'set-note', text: x.note})] : []))
     ]));
   });
   if (!sets.length) document.getElementById('sets').hidden = true;
